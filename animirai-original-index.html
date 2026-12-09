@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07060e">
+<meta name="description" content="ANIMIRAI — a premium anime streaming hub. Trending, seasonal, top airing and your personal watchlist, powered by AniList.">
+<title>ANIMIRAI — Watch Anime, Without Limits</title>
+<link id="favicon" rel="icon" type="image/svg+xml" href="">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/700.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        abyss: '#07060e', panel: '#0f0d1c', panel2: '#161329',
+        vio: { DEFAULT: '#a855f7', deep: '#8b5cf6', soft: '#a78bfa' },
+        crim: '#ff2e63', cy: '#22d3ee', gold: '#fbbf24', mint: '#34d399'
+      },
+      fontFamily: {
+        display: ['"Space Grotesk"', 'sans-serif'],
+        body: ['Inter', 'sans-serif']
+      }
+    }
+  }
+}
+</script>
+<style>
+  :root{
+    --abyss:#07060e; --panel:#0f0d1c; --panel2:#161329;
+    --vio:#a855f7; --vio2:#8b5cf6; --crim:#ff2e63; --cyan:#22d3ee; --gold:#fbbf24; --mint:#34d399;
+    --line:rgba(167,139,250,.16);
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--abyss);overflow-x:hidden}
+  ::selection{background:rgba(168,85,247,.45);color:#fff}
+  :focus-visible{outline:2px solid rgba(168,85,247,.75);outline-offset:2px;border-radius:6px}
+
+  /* ---------- scrollbars in the site's own language ---------- */
+  *{scrollbar-width:thin;scrollbar-color:#7c3aed #0b0a16}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-track{background:#0b0a16}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#8b5cf6,#ff2e63);border-radius:10px;border:2px solid #0b0a16}
+  ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#a855f7,#ff5c85)}
+  .scroll-thin::-webkit-scrollbar{width:6px;height:6px}
+  .scroll-thin::-webkit-scrollbar-thumb{border:1px solid #0b0a16}
+
+  /* ---------- ambient stage ---------- */
+  .bg-stage{position:fixed;inset:0;z-index:-10;overflow:hidden;background:
+    radial-gradient(1200px 600px at 85% -10%,rgba(139,92,246,.14),transparent 60%),
+    radial-gradient(900px 500px at -10% 30%,rgba(255,46,99,.10),transparent 60%),
+    var(--abyss)}
+  .aurora{position:absolute;border-radius:9999px;filter:blur(110px);opacity:.22;will-change:transform}
+  .aurora.a1{width:520px;height:520px;left:-140px;top:-120px;background:#7c3aed;animation:drift1 26s ease-in-out infinite alternate}
+  .aurora.a2{width:460px;height:460px;right:-120px;top:22%;background:#ff2e63;animation:drift2 32s ease-in-out infinite alternate}
+  .aurora.a3{width:420px;height:420px;left:32%;bottom:-200px;background:#0e7490;animation:drift3 38s ease-in-out infinite alternate}
+  @keyframes drift1{to{transform:translate(120px,90px) scale(1.15)}}
+  @keyframes drift2{to{transform:translate(-100px,-70px) scale(1.1)}}
+  @keyframes drift3{to{transform:translate(-90px,-110px) scale(1.2)}}
+  .grain{position:absolute;inset:0;opacity:.05;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E")}
+
+  /* ---------- shared surfaces ---------- */
+  .glass{background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08)}
+  .glass-strong{background:rgba(15,13,28,.94);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(167,139,250,.2)}
+  .grad-text{background:linear-gradient(100deg,#c4b5fd,#a855f7 35%,#ff2e63 75%,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .btn-primary{background:linear-gradient(135deg,#8b5cf6,#ff2e63);color:#fff;box-shadow:0 10px 30px -8px rgba(255,46,99,.5),0 4px 18px -6px rgba(139,92,246,.6);transition:.25s}
+  .btn-primary:hover{filter:brightness(1.12);transform:translateY(-1px)}
+  .btn-primary:active{transform:translateY(0) scale(.98)}
+  .btn-ghost{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#e2e8f0;transition:.25s}
+  .btn-ghost:hover{border-color:rgba(168,85,247,.6);background:rgba(168,85,247,.12);color:#fff}
+  .icon-btn{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#cbd5e1;transition:.25s;flex:none}
+  .icon-btn:hover{border-color:rgba(168,85,247,.65);color:#fff;background:rgba(168,85,247,.15);box-shadow:0 0 18px -4px rgba(168,85,247,.5)}
+  .chip{padding:.42rem .85rem;border-radius:9999px;border:1px solid var(--line);background:rgba(22,19,41,.7);font-size:.75rem;font-weight:600;color:#cbd5e1;transition:.22s;white-space:nowrap;cursor:pointer}
+  .chip:hover{border-color:rgba(168,85,247,.7);color:#fff;transform:translateY(-1px)}
+  .chip.on{background:linear-gradient(135deg,#8b5cf6,#ff2e63);border-color:transparent;color:#fff;box-shadow:0 4px 16px -4px rgba(255,46,99,.5)}
+  .field{background:#12101f;border:1px solid var(--line);border-radius:.8rem;color:#e2e8f0;font-size:.85rem;padding:.6rem .9rem;transition:.2s;width:100%}
+  .field:focus{border-color:rgba(168,85,247,.7);box-shadow:0 0 0 3px rgba(168,85,247,.15);outline:none}
+  select.field{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23a78bfa' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .8rem center;padding-right:2.2rem;cursor:pointer}
+  select.field option{background:#12101f;color:#e2e8f0}
+
+  /* ---------- header ---------- */
+  #siteHeader{position:fixed;top:0;left:0;right:0;z-index:60;transition:.35s;background:linear-gradient(180deg,rgba(7,6,14,.55),rgba(7,6,14,.25));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  #siteHeader::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(168,85,247,.5),rgba(255,46,99,.5),transparent);opacity:.5;transition:.35s}
+  #siteHeader.scrolled{background:rgba(9,7,18,.88);box-shadow:0 12px 40px -12px rgba(0,0,0,.7)}
+  #siteHeader.scrolled::after{opacity:1}
+  .brand-center{position:absolute;left:50%;transform:translateX(-50%);transition:opacity .3s}
+  #searchBox{width:0;opacity:0;overflow:hidden;transition:width .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+  #siteHeader.search-open #searchBox{width:min(400px,38vw);opacity:1}
+  @media (max-width:640px){
+    #siteHeader.search-open #searchBox{width:calc(100vw - 168px)}
+    #siteHeader.search-open .brand-center{opacity:0;pointer-events:none}
+  }
+  #searchDrop{position:absolute;top:calc(100% + 12px);right:0;width:min(420px,92vw);max-height:430px;overflow-y:auto;display:none}
+  #searchDrop.open{display:block;animation:pop .22s ease}
+  .ac-item{display:flex;gap:.7rem;padding:.6rem .75rem;border-radius:.8rem;cursor:pointer;transition:.15s;align-items:center}
+  .ac-item:hover,.ac-item.active{background:rgba(168,85,247,.14)}
+  .ac-item.active{box-shadow:inset 2px 0 0 #a855f7}
+
+  /* ---------- drawer ---------- */
+  #drawerScrim{position:fixed;inset:0;z-index:79;background:rgba(4,3,10,.7);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:.35s}
+  #drawerScrim.open{opacity:1;pointer-events:auto}
+  #drawer{position:fixed;top:0;bottom:0;left:0;z-index:80;width:min(310px,86vw);transform:translateX(-105%);transition:transform .45s cubic-bezier(.2,.85,.25,1);background:rgba(13,11,26,.96);backdrop-filter:blur(24px);border-right:1px solid rgba(167,139,250,.2);box-shadow:30px 0 80px -30px rgba(0,0,0,.8);display:flex;flex-direction:column}
+  #drawer.open{transform:translateX(0)}
+  .dnav{display:flex;align-items:center;gap:.9rem;width:100%;padding:.8rem 1rem;border-radius:.9rem;font-weight:600;font-size:.9rem;color:#cbd5e1;transition:.2s;border:1px solid transparent;text-align:left}
+  .dnav:hover{background:rgba(168,85,247,.12);color:#fff}
+  .dnav.on{background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(255,46,99,.16));border-color:rgba(168,85,247,.4);color:#fff}
+  .dnav i{width:20px;text-align:center;color:#a78bfa}
+  #drawerGenrePanel{max-height:0;overflow:hidden;transition:max-height .45s ease}
+  #drawerGenrePanel.open{max-height:420px}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;height:clamp(500px,74vh,680px);overflow:hidden}
+  @media (max-width:640px){.hero{height:560px}}
+  .hero-slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .8s ease}
+  .hero-slide.active{opacity:1;pointer-events:auto;z-index:1}
+  .hero-slide img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;transform:scale(1.02)}
+  .hero-slide.active img.bg{animation:ken 9s ease forwards}
+  @keyframes ken{to{transform:scale(1.09)}}
+  .hero-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,6,14,.97) 0%,rgba(7,6,14,.78) 32%,rgba(7,6,14,.18) 62%,rgba(7,6,14,.45) 100%),linear-gradient(0deg,#07060e 3%,rgba(7,6,14,.35) 30%,transparent 55%)}
+  @media (max-width:640px){.hero-scrim{background:linear-gradient(0deg,#07060e 8%,rgba(7,6,14,.82) 45%,rgba(7,6,14,.35) 100%)}}
+  .hero-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;max-width:640px;padding:0 1.25rem}
+  @media (min-width:1024px){.hero-content{padding:0 2.5rem}}
+  @media (max-width:640px){.hero-content{justify-content:flex-end;padding-bottom:5.5rem}}
+  .hero-slide.active .hero-anim{animation:heroUp .8s cubic-bezier(.2,.8,.2,1) both}
+  .hero-slide.active .hero-anim.d1{animation-delay:.08s}.hero-slide.active .hero-anim.d2{animation-delay:.16s}.hero-slide.active .hero-anim.d3{animation-delay:.24s}.hero-slide.active .hero-anim.d4{animation-delay:.32s}
+  @keyframes heroUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  .hero-dot{position:relative;width:9px;height:9px;border-radius:9999px;background:rgba(255,255,255,.25);overflow:hidden;transition:.35s;cursor:pointer;flex:none}
+  .hero-dot.on{width:36px;background:rgba(255,255,255,.15)}
+  .hero-dot span{position:absolute;inset:0;width:0;background:linear-gradient(90deg,#a855f7,#ff2e63);border-radius:9999px}
+  .hero-dot span.run{animation:dotfill 7s linear forwards}
+  .hero:hover .hero-dot span.run{animation-play-state:paused}
+  @keyframes dotfill{to{width:100%}}
+  .rank-pill{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .9rem;border-radius:9999px;font-size:.72rem;font-weight:700;letter-spacing:.14em;color:#fbbf24;border:1px solid rgba(251,191,36,.4);background:rgba(251,191,36,.08);text-transform:uppercase}
+
+  /* ---------- cards & rows ---------- */
+  .anime-card{position:relative;cursor:pointer;border-radius:1rem;flex:none;width:168px;scroll-snap-align:start;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  @media (max-width:640px){.anime-card{width:142px}}
+  .grid .anime-card{width:auto}
+  .anime-card:hover{transform:translateY(-6px)}
+  .anime-card .poster{position:relative;aspect-ratio:2/3;border-radius:1rem;overflow:hidden;background:#141126;border:1px solid rgba(255,255,255,.07);transition:.35s}
+  .anime-card:hover .poster{border-color:var(--c,#a855f7);box-shadow:0 14px 44px -10px var(--c,#a855f7),0 0 0 1px rgba(255,255,255,.06)}
+  .anime-card .poster img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+  .anime-card:hover .poster img{transform:scale(1.08)}
+  .play-bubble{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.6);width:52px;height:52px;border-radius:9999px;display:grid;place-items:center;background:linear-gradient(135deg,#8b5cf6,#ff2e63);color:#fff;font-size:1rem;opacity:0;transition:.3s;box-shadow:0 8px 30px -4px rgba(255,46,99,.7);z-index:2}
+  .anime-card:hover .play-bubble{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  .bmk{position:absolute;top:.55rem;right:.55rem;z-index:3;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(7,6,14,.72);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.15);color:#e2e8f0;font-size:.8rem;opacity:0;transition:.25s}
+  .anime-card:hover .bmk,.bmk.saved{opacity:1}
+  .bmk:hover{border-color:#a855f7;color:#a855f7}
+  .bmk.saved{color:#ff2e63;border-color:rgba(255,46,99,.6)}
+  .badge{position:absolute;z-index:2;font-size:.66rem;font-weight:700;padding:.22rem .5rem;border-radius:.5rem;backdrop-filter:blur(6px)}
+  .row-scroll{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px 2px 12px}
+  .sec-bar{width:5px;height:26px;border-radius:4px;background:linear-gradient(180deg,#a855f7,#ff2e63);box-shadow:0 0 14px rgba(168,85,247,.7);flex:none}
+  .cw-card{flex:none;width:290px;scroll-snap-align:start;border-radius:1rem;overflow:hidden;background:#12101f;border:1px solid rgba(255,255,255,.08);cursor:pointer;transition:.3s}
+  @media (max-width:640px){.cw-card{width:250px}}
+  .cw-card:hover{transform:translateY(-5px);border-color:var(--c,#a855f7);box-shadow:0 14px 40px -12px var(--c,#a855f7)}
+
+  /* ---------- watch ---------- */
+  .player-shell{position:relative}
+  .player-shell .player-loading{display:none}
+  .player-shell.loading .player-loading{display:grid}
+  .player-shell:fullscreen{aspect-ratio:auto;width:100vw;height:100vh;border-radius:0;border:0}
+  .player-shell:fullscreen iframe{position:absolute;inset:0;width:100%;height:100%}
+  .srv{display:flex;align-items:center;gap:.6rem;padding:.55rem 1rem;border-radius:.85rem;border:1px solid var(--line);background:#141126;font-size:.78rem;font-weight:700;letter-spacing:.04em;color:#cbd5e1;transition:.22s;cursor:pointer}
+  .srv:hover{border-color:rgba(168,85,247,.6);color:#fff}
+  .srv.on{background:linear-gradient(135deg,rgba(139,92,246,.28),rgba(255,46,99,.22));border-color:rgba(168,85,247,.75);color:#fff;box-shadow:0 0 20px -6px rgba(168,85,247,.7)}
+  .srv.on i{color:#fbbf24}
+  .seg{display:flex;background:#12101f;border:1px solid var(--line);border-radius:9999px;padding:4px;gap:4px}
+  .seg button{padding:.42rem 1.1rem;border-radius:9999px;font-size:.75rem;font-weight:800;letter-spacing:.08em;color:#94a3b8;transition:.22s;display:flex;align-items:center;gap:.45rem}
+  .seg button.on{background:linear-gradient(135deg,#8b5cf6,#ff2e63);color:#fff;box-shadow:0 4px 14px -4px rgba(255,46,99,.6)}
+  .ep-btn{padding:.55rem 0;border-radius:.6rem;background:#151226;border:1px solid var(--line);font-size:.78rem;font-weight:700;color:#cbd5e1;transition:.18s;cursor:pointer;text-align:center}
+  .ep-btn:hover{border-color:rgba(168,85,247,.7);color:#fff;transform:translateY(-1px)}
+  .ep-btn.watched{color:#a78bfa;border-color:rgba(167,139,250,.35)}
+  .ep-btn.on{background:linear-gradient(135deg,#8b5cf6,#ff2e63);border-color:transparent;color:#fff;box-shadow:0 4px 16px -4px rgba(255,46,99,.65)}
+  .wl-btn{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.6rem .5rem;border-radius:.75rem;border:1px solid var(--line);background:#141126;font-size:.72rem;font-weight:700;color:#cbd5e1;transition:.2s;cursor:pointer}
+  .wl-btn:hover{border-color:rgba(168,85,247,.6);color:#fff}
+  .wl-btn.on{background:linear-gradient(135deg,rgba(139,92,246,.3),rgba(255,46,99,.24));border-color:rgba(168,85,247,.8);color:#fff}
+  .meta-k{color:#64748b;font-weight:600}
+  .watch-banner{position:absolute;top:0;left:0;right:0;height:420px;z-index:0;opacity:.38;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 100%);mask-image:linear-gradient(180deg,#000 30%,transparent 100%)}
+
+  /* ---------- modals / toasts ---------- */
+  .modal-root{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:1rem}
+  .modal-root.open{display:flex}
+  #modal-info,#modal-trailer{z-index:100}
+  #modal-confirm{z-index:110}
+  .modal-scrim{position:absolute;inset:0;background:rgba(4,3,10,.78);backdrop-filter:blur(6px)}
+  .modal-panel{position:relative;border-radius:1.25rem;box-shadow:0 30px 90px -20px rgba(0,0,0,.85),0 0 70px -30px rgba(168,85,247,.5);animation:pop .28s cubic-bezier(.2,.9,.3,1.15)}
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+  .modal-x{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#cbd5e1;transition:.2s;flex:none}
+  .modal-x:hover{color:#fff;border-color:#ff2e63;background:rgba(255,46,99,.15)}
+  .ptab{padding:.65rem 1.1rem;border-radius:.8rem .8rem 0 0;font-size:.8rem;font-weight:700;color:#94a3b8;border-bottom:2px solid transparent;transition:.2s;white-space:nowrap;display:flex;gap:.5rem;align-items:center}
+  .ptab:hover{color:#e2e8f0}
+  .ptab.on{color:#fff;border-bottom-color:#ff2e63;background:linear-gradient(180deg,rgba(168,85,247,.12),transparent)}
+  #toasts{position:fixed;bottom:1.25rem;right:1.25rem;z-index:130;display:flex;flex-direction:column;gap:.6rem;max-width:min(380px,92vw)}
+  .toast{display:flex;align-items:center;gap:.7rem;padding:.8rem 1rem;border-radius:.9rem;background:rgba(15,13,28,.95);backdrop-filter:blur(16px);border:1px solid rgba(167,139,250,.25);border-left-width:4px;box-shadow:0 16px 40px -12px rgba(0,0,0,.8);animation:toastIn .3s cubic-bezier(.2,.9,.3,1.2);color:#e2e8f0}
+  .toast.out{opacity:0;transform:translateX(20px);transition:.3s}
+  .toast-success{border-left-color:#34d399}.toast-success>i:first-child{color:#34d399}
+  .toast-error{border-left-color:#ff2e63}.toast-error>i:first-child{color:#ff2e63}
+  .toast-info{border-left-color:#22d3ee}.toast-info>i:first-child{color:#22d3ee}
+  .toast-act{font-size:.75rem;font-weight:800;color:#fbbf24;padding:.3rem .6rem;border-radius:.5rem;border:1px solid rgba(251,191,36,.4);flex:none;transition:.2s}
+  .toast-act:hover{background:rgba(251,191,36,.15)}
+  .toast-x{color:#64748b;flex:none;padding:.2rem}.toast-x:hover{color:#fff}
+  @keyframes toastIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+
+  /* ---------- misc ---------- */
+  .sk{background:linear-gradient(100deg,#141126 40%,#201b3d 50%,#141126 60%);background-size:200% 100%;animation:sk 1.4s infinite;border-radius:1rem}
+  @keyframes sk{to{background-position:-200% 0}}
+  .spinner{width:44px;height:44px;border-radius:9999px;border:3px solid rgba(168,85,247,.2);border-top-color:#a855f7;border-right-color:#ff2e63;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .logo-svg{filter:drop-shadow(0 0 10px rgba(168,85,247,.55)) drop-shadow(0 0 22px rgba(255,46,99,.25))}
+  #backTop{position:fixed;bottom:1.4rem;left:1.4rem;z-index:50;opacity:0;pointer-events:none;transition:.35s;transform:translateY(12px)}
+  #backTop.show{opacity:1;pointer-events:auto;transform:none}
+  .pipe{color:#3f3a5e;user-select:none}
+  .social-ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#94a3b8;font-size:1rem;transition:.25s}
+  .social-ic:hover{transform:translateY(-3px);color:#fff}
+  .social-ic.dc:hover{border-color:#5865F2;background:rgba(88,101,242,.2);box-shadow:0 8px 20px -6px #5865F2}
+  .social-ic.rd:hover{border-color:#ff4500;background:rgba(255,69,0,.18);box-shadow:0 8px 20px -6px #ff4500}
+  .social-ic.tw:hover{border-color:#e7e9ea;background:rgba(231,233,234,.12);box-shadow:0 8px 20px -6px rgba(231,233,234,.5)}
+  .social-ic.tg:hover{border-color:#2AABEE;background:rgba(42,171,238,.18);box-shadow:0 8px 20px -6px #2AABEE}
+  .social-ic.gh:hover{border-color:#a78bfa;background:rgba(167,139,250,.16);box-shadow:0 8px 20px -6px #a78bfa}
+  .flink{font-size:.8rem;color:#94a3b8;font-weight:600;transition:.2s;cursor:pointer}
+  .flink:hover{color:#a855f7;text-shadow:0 0 14px rgba(168,85,247,.6)}
+  .avatar-pick{border-radius:1rem;overflow:hidden;border:2px solid transparent;transition:.2s;cursor:pointer;background:#12101f}
+  .avatar-pick:hover{transform:translateY(-3px);border-color:rgba(168,85,247,.5)}
+  .avatar-pick.on{border-color:#ff2e63;box-shadow:0 0 18px -4px rgba(255,46,99,.7)}
+  .stat-pill{display:flex;align-items:center;gap:.5rem;padding:.5rem .9rem;border-radius:.8rem;background:#141126;border:1px solid var(--line);font-size:.75rem;font-weight:700}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body class="font-body text-slate-200 antialiased min-h-screen flex flex-col">
+
+<!-- ambient background -->
+<div class="bg-stage" aria-hidden="true">
+  <span class="aurora a1"></span><span class="aurora a2"></span><span class="aurora a3"></span>
+  <div class="grain"></div>
+</div>
+
+<!-- ================= HEADER : [Menubar] --- [Logo] --- [Search][Profile] ================= -->
+<header id="siteHeader">
+  <div class="relative flex items-center h-[68px] px-3 sm:px-5 lg:px-8 max-w-[1600px] mx-auto">
+    <!-- left : hamburger -->
+    <button id="drawerBtn" class="icon-btn" data-action="toggle-drawer" aria-label="Open navigation menu">
+      <i class="fa-solid fa-bars text-lg"></i>
+    </button>
+
+    <!-- center : brand -->
+    <button class="brand-center flex items-center gap-2.5 group" data-action="go" data-hash="#/" aria-label="ANIMIRAI home">
+      <span class="logo-slot w-9 h-9 sm:w-10 sm:h-10 block transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3"></span>
+      <span class="text-left leading-none">
+        <span class="font-display font-bold text-lg sm:text-xl tracking-[.08em] grad-text block">ANIMIRAI</span>
+        <span class="hidden sm:block text-[9px] tracking-[.34em] text-slate-500 font-semibold mt-1">ANIME · WITHOUT LIMITS</span>
+      </span>
+    </button>
+
+    <!-- right : search + profile -->
+    <div id="searchWrap" class="ml-auto relative flex items-center gap-2.5">
+      <div id="searchBox" class="relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-vio-soft text-sm pointer-events-none"></i>
+        <input id="searchInput" type="text" autocomplete="off" spellcheck="false" placeholder="Search anime…  ( / )"
+          class="field !rounded-full !pl-10 !pr-9 !py-2.5 !bg-[#12101fdd]" aria-label="Search anime">
+        <button class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white transition" data-action="toggle-search" aria-label="Close search">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <button id="searchToggle" class="icon-btn" data-action="toggle-search" aria-label="Search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+      <button id="profileBtn" data-action="open-profile" aria-label="Open your profile"
+        class="w-[42px] h-[42px] rounded-full p-[2px] bg-gradient-to-br from-vio to-crim flex-none transition hover:scale-105 hover:shadow-[0_0_18px_-2px_rgba(255,46,99,.7)]">
+        <img id="headerAvatar" alt="Your avatar" class="w-full h-full rounded-full object-cover bg-panel">
+      </button>
+      <div id="searchDrop" class="glass-strong rounded-2xl p-2 scroll-thin" role="listbox" aria-label="Search suggestions"></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= DRAWER ================= -->
+<div id="drawerScrim" data-action="close-drawer"></div>
+<nav id="drawer" aria-label="Main navigation" aria-hidden="true">
+  <div class="flex items-center gap-3 p-5 border-b border-white/10">
+    <span class="logo-slot w-10 h-10 block"></span>
+    <div>
+      <p class="font-display font-bold tracking-[.08em] grad-text">ANIMIRAI</p>
+      <p class="text-[10px] tracking-[.28em] text-slate-500 font-semibold">NAVIGATION</p>
+    </div>
+    <button class="modal-x ml-auto" data-action="close-drawer" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="p-4 space-y-1.5 overflow-y-auto scroll-thin grow">
+    <button class="dnav" data-action="go" data-hash="#/" data-nav="home"><i class="fa-solid fa-house"></i>Home</button>
+    <button class="dnav" data-action="go" data-hash="#/browse?sort=TRENDING_DESC&label=Trending%20Now" data-nav="trending"><i class="fa-solid fa-fire"></i>Trending</button>
+    <button class="dnav" data-action="go" data-hash="#/browse?sort=POPULARITY_DESC&label=Most%20Popular" data-nav="popular"><i class="fa-solid fa-crown"></i>Popular</button>
+    <button class="dnav" data-action="toggle-genres" data-nav="genres" id="drawerGenresBtn">
+      <i class="fa-solid fa-tags"></i>Genres
+      <i class="fa-solid fa-chevron-down ml-auto text-xs transition-transform duration-300" id="genreChevron"></i>
+    </button>
+    <div id="drawerGenrePanel">
+      <div id="drawerGenreChips" class="flex flex-wrap gap-1.5 px-2 py-3"></div>
+    </div>
+    <button class="dnav" data-action="random-anime" id="drawerRandom"><i class="fa-solid fa-shuffle" id="randomIcon"></i>Random Anime</button>
+    <div class="pt-4 mt-4 border-t border-white/10">
+      <p class="text-[10px] tracking-[.28em] text-slate-500 font-semibold px-2 mb-3">YOUR SPACE</p>
+      <button class="dnav" data-action="open-profile" data-tab="list"><i class="fa-solid fa-bookmark"></i>My Watchlist</button>
+      <button class="dnav" data-action="open-profile" data-tab="history"><i class="fa-solid fa-clock-rotate-left"></i>Continue Watching</button>
+    </div>
+  </div>
+  <div class="p-5 border-t border-white/10">
+    <div class="flex items-center gap-3">
+      <img id="drawerAvatar" class="w-9 h-9 rounded-full object-cover ring-2 ring-vio/50" alt="">
+      <div class="min-w-0">
+        <p id="drawerName" class="text-sm font-bold truncate">Guest</p>
+        <p class="text-[10px] text-slate-500">Local profile · AniList data</p>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= MAIN VIEWS ================= -->
+<main class="grow pt-[68px] relative">
+  <section id="view-home" aria-label="Home"></section>
+
+  <section id="view-browse" class="hidden" aria-label="Browse anime">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-10 pb-24">
+      <p class="text-[11px] tracking-[.3em] font-bold text-vio-soft mb-2"><i class="fa-solid fa-compass mr-2"></i>BROWSE LIBRARY</p>
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <h1 id="browseTitle" class="font-display font-bold text-3xl sm:text-4xl text-white">Discover</h1>
+        <p id="browseCount" class="text-xs text-slate-500 font-semibold"></p>
+      </div>
+      <div class="glass rounded-2xl p-4 mt-6 space-y-3.5">
+        <div class="flex flex-wrap gap-3">
+          <div class="relative grow min-w-[220px]">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-vio-soft text-sm"></i>
+            <input id="fSearch" class="field !pl-10" placeholder="Search titles…" autocomplete="off">
+          </div>
+          <select id="fSort" data-change="f-sort" class="field !w-auto" aria-label="Sort by">
+            <option value="POPULARITY_DESC">Most Popular</option>
+            <option value="TRENDING_DESC">Trending</option>
+            <option value="SCORE_DESC">Top Rated</option>
+            <option value="START_DATE_DESC">Newest</option>
+            <option value="FAVOURITES_DESC">Most Favorited</option>
+          </select>
+          <select id="fSeason" data-change="f-season" class="field !w-auto" aria-label="Season">
+            <option value="">Any Season</option><option value="WINTER">Winter</option><option value="SPRING">Spring</option><option value="SUMMER">Summer</option><option value="FALL">Fall</option>
+          </select>
+          <select id="fYear" data-change="f-year" class="field !w-auto" aria-label="Year"></select>
+          <button class="btn-ghost rounded-xl px-4 py-2 text-xs font-bold" data-action="browse-clear"><i class="fa-solid fa-rotate-right mr-2"></i>Reset</button>
+        </div>
+        <div id="genreChips" class="flex gap-2 overflow-x-auto scroll-thin pb-1"></div>
+      </div>
+      <div id="browseGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 sm:gap-5 mt-8"></div>
+      <div id="browseMoreWrap" class="flex justify-center mt-10"></div>
+    </div>
+  </section>
+
+  <section id="view-watch" class="hidden relative" aria-label="Watch anime"></section>
+</main>
+
+<!-- ================= FOOTER (strict left-aligned stack) ================= -->
+<footer class="relative border-t border-white/10 mt-auto">
+  <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-vio via-crim to-transparent opacity-60"></div>
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-12 space-y-5">
+    <!-- Row 1 : brand | socials -->
+    <div class="flex items-center gap-4 flex-wrap">
+      <button class="flex items-center gap-2.5" data-action="go" data-hash="#/" aria-label="ANIMIRAI home">
+        <span class="logo-slot w-9 h-9 block"></span>
+        <span class="font-display font-bold text-lg tracking-[.08em] grad-text">ANIMIRAI</span>
+      </button>
+      <span class="pipe text-xl font-light">|</span>
+      <div class="flex items-center gap-2.5">
+        <a class="social-ic dc" href="https://discord.com/" target="_blank" rel="noopener" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+        <a class="social-ic rd" href="https://www.reddit.com/" target="_blank" rel="noopener" aria-label="Reddit"><i class="fa-brands fa-reddit-alien"></i></a>
+        <a class="social-ic tw" href="https://x.com/" target="_blank" rel="noopener" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a class="social-ic tg" href="https://telegram.org/" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+        <a class="social-ic gh" href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      </div>
+    </div>
+    <!-- Row 2 : nav links -->
+    <div class="flex items-center gap-2.5 flex-wrap">
+      <button class="flink" data-action="open-info" data-info="terms">Terms of service</button><span class="pipe">|</span>
+      <button class="flink" data-action="open-info" data-info="dmca">DMCA</button><span class="pipe">|</span>
+      <button class="flink" data-action="open-info" data-info="guides">Guides</button><span class="pipe">|</span>
+      <button class="flink" data-action="open-info" data-info="mirrors">Mirrors</button><span class="pipe">|</span>
+      <button class="flink" data-action="open-info" data-info="contact">Contact</button><span class="pipe">|</span>
+      <button class="flink" data-action="open-info" data-info="request">Request</button>
+    </div>
+    <!-- Row 3 : disclaimer -->
+    <p class="text-xs text-slate-500 leading-relaxed max-w-2xl">This site does not store any files on our server, we only linked to the media which is hosted on 3rd party services.</p>
+    <!-- Row 4 : copyright -->
+    <p class="text-xs text-slate-600 font-semibold">© ANIMIRAI. All rights reserved.</p>
+  </div>
+</footer>
+
+<button id="backTop" class="icon-btn !w-11 !h-11 !rounded-full btn-primary !border-0" data-action="back-top" aria-label="Back to top">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<!-- ================= PROFILE MODAL ================= -->
+<div id="modal-profile" class="modal-root" aria-hidden="true">
+  <div class="modal-scrim" data-action="close-modal"></div>
+  <div class="modal-panel glass-strong w-[min(960px,94vw)] max-h-[88vh] flex flex-col" role="dialog" aria-modal="true" aria-label="Your profile">
+    <header class="flex items-center gap-4 p-5 border-b border-white/10">
+      <img id="pmAvatar" class="w-12 h-12 rounded-full object-cover ring-2 ring-vio/60" alt="Profile avatar">
+      <div class="min-w-0">
+        <h2 id="pmName" class="font-display font-bold text-lg text-white truncate">Guest</h2>
+        <p class="text-[11px] text-slate-500 font-semibold"><i class="fa-solid fa-database mr-1.5 text-vio-soft"></i>Local profile · stored in this browser</p>
+      </div>
+      <button class="modal-x ml-auto" data-action="close-modal" aria-label="Close profile"><i class="fa-solid fa-xmark"></i></button>
+    </header>
+    <nav class="flex gap-1 px-5 pt-2 border-b border-white/10 overflow-x-auto scroll-thin" aria-label="Profile sections">
+      <button class="ptab on" data-action="profile-tab" data-tab="profile"><i class="fa-solid fa-user"></i>Profile</button>
+      <button class="ptab" data-action="profile-tab" data-tab="list"><i class="fa-solid fa-bookmark"></i>My List</button>
+      <button class="ptab" data-action="profile-tab" data-tab="history"><i class="fa-solid fa-clock-rotate-left"></i>History</button>
+      <button class="ptab" data-action="profile-tab" data-tab="backup"><i class="fa-solid fa-database"></i>Backup</button>
+    </nav>
+    <div class="p-5 overflow-y-auto scroll-thin grow">
+      <section id="pt-profile"></section>
+      <section id="pt-list" class="hidden"></section>
+      <section id="pt-history" class="hidden"></section>
+      <section id="pt-backup" class="hidden"></section>
+    </div>
+  </div>
+</div>
+
+<!-- ================= INFO MODAL ================= -->
+<div id="modal-info" class="modal-root" aria-hidden="true">
+  <div class="modal-scrim" data-action="close-modal"></div>
+  <div class="modal-panel glass-strong w-[min(660px,94vw)] max-h-[86vh] flex flex-col" role="dialog" aria-modal="true">
+    <header class="flex items-center gap-3 p-5 border-b border-white/10">
+      <span class="sec-bar"></span>
+      <h2 id="infoTitle" class="font-display font-bold text-xl text-white">Info</h2>
+      <button class="modal-x ml-auto" data-action="close-modal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </header>
+    <div id="infoBody" class="p-5 overflow-y-auto scroll-thin text-sm text-slate-300 leading-relaxed space-y-4"></div>
+  </div>
+</div>
+
+<!-- ================= TRAILER MODAL ================= -->
+<div id="modal-trailer" class="modal-root" aria-hidden="true">
+  <div class="modal-scrim" data-action="close-modal"></div>
+  <div class="modal-panel glass-strong w-[min(920px,94vw)] p-3" role="dialog" aria-modal="true" aria-label="Trailer">
+    <div class="flex items-center justify-between px-2 pb-2.5">
+      <p class="text-xs font-bold tracking-[.2em] text-vio-soft"><i class="fa-solid fa-film mr-2"></i>OFFICIAL TRAILER</p>
+      <button class="modal-x" data-action="close-modal" aria-label="Close trailer"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="trailerBox" class="aspect-video rounded-xl overflow-hidden bg-black"></div>
+  </div>
+</div>
+
+<!-- ================= CONFIRM MODAL ================= -->
+<div id="modal-confirm" class="modal-root" aria-hidden="true">
+  <div class="modal-scrim" data-action="close-modal"></div>
+  <div class="modal-panel glass-strong w-[min(420px,92vw)] p-6" role="alertdialog" aria-modal="true">
+    <div class="w-12 h-12 rounded-2xl grid place-items-center bg-crim/15 border border-crim/40 text-crim text-xl mb-4"><i class="fa-solid fa-triangle-exclamation"></i></div>
+    <h3 id="confirmTitle" class="font-display font-bold text-lg text-white">Are you sure?</h3>
+    <p id="confirmMsg" class="text-sm text-slate-400 mt-2 leading-relaxed"></p>
+    <div class="flex gap-3 mt-6">
+      <button class="btn-ghost rounded-xl px-4 py-2.5 text-sm font-bold grow" data-action="close-modal">Cancel</button>
+      <button id="confirmYes" class="rounded-xl px-4 py-2.5 text-sm font-bold grow bg-gradient-to-r from-crim to-[#ff5c39] text-white hover:brightness-110 transition shadow-lg shadow-crim/30" data-action="confirm-yes">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+<noscript><div style="padding:120px 24px;text-align:center;font-family:sans-serif;color:#e2e8f0">ANIMIRAI needs JavaScript to stream anime. Please enable it and reload.</div></noscript>
+
+<script>
+/* ============================================================
+   ANIMIRAI — single-file anime streaming SPA
+   Data: AniList GraphQL · Playback: third-party embeds
+   ============================================================ */
+'use strict';
+
+/* ---------- tiny utils ---------- */
+const $  = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const clampN = (n, a, b) => Math.min(b, Math.max(a, n));
+const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+const titleOf = m => (m && m.title && (m.title.english || m.title.romaji)) || 'Untitled';
+const cleanDesc = d => (d || '').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').replace(/\n{3,}/g, '\n\n').trim();
+const fmtScore = s => s ? (s / 10).toFixed(1) : '—';
+const fmtNum = n => n >= 1000 ? (n / 1000).toFixed(n >= 100000 ? 0 : 1) + 'K' : String(n ?? 0);
+const timeAgo = ts => {
+  const d = Date.now() - ts, m = Math.floor(d / 60000);
+  if (m < 1) return 'just now'; if (m < 60) return m + 'm ago';
+  const h = Math.floor(m / 60); if (h < 24) return h + 'h ago';
+  const dd = Math.floor(h / 24); return dd < 30 ? dd + 'd ago' : Math.floor(dd / 30) + 'mo ago';
+};
+const countdown = ts => {
+  let d = ts * 1000 - Date.now(); if (d < 0) return 'soon';
+  const days = Math.floor(d / 864e5); d -= days * 864e5;
+  const hrs = Math.floor(d / 36e5); d -= hrs * 36e5;
+  const min = Math.floor(d / 6e4);
+  return days > 0 ? `${days}d ${hrs}h` : hrs > 0 ? `${hrs}h ${min}m` : `${min}m`;
+};
+const NOW = new Date();
+const SEASONS = ['WINTER','WINTER','WINTER','SPRING','SPRING','SPRING','SUMMER','SUMMER','SUMMER','FALL','FALL','FALL'];
+const CUR_SEASON = SEASONS[NOW.getMonth()], CUR_YEAR = NOW.getFullYear();
+const cap = s => s ? s.charAt(0) + s.slice(1).toLowerCase() : '';
+const STATUS_META = {
+  RELEASING:{label:'Airing',cls:'text-mint',dot:'#34d399'}, FINISHED:{label:'Finished',cls:'text-cy',dot:'#22d3ee'},
+  NOT_YET_RELEASED:{label:'Upcoming',cls:'text-gold',dot:'#fbbf24'}, CANCELLED:{label:'Cancelled',cls:'text-crim',dot:'#ff2e63'},
+  HIATUS:{label:'Hiatus',cls:'text-orange-400',dot:'#fb923c'}
+};
+const FORMAT_ICON = { TV:'fa-tv', TV_SHORT:'fa-tv', MOVIE:'fa-film', OVA:'fa-compact-disc', ONA:'fa-compact-disc', SPECIAL:'fa-star', MUSIC:'fa-music' };
+const LIST_STATUSES = [
+  {key:'watching', label:'Watching', icon:'fa-play', color:'#a855f7'},
+  {key:'completed', label:'Completed', icon:'fa-circle-check', color:'#34d399'},
+  {key:'plan', label:'Plan to Watch', icon:'fa-bookmark', color:'#22d3ee'},
+  {key:'dropped', label:'Dropped', icon:'fa-circle-xmark', color:'#ff2e63'}
+];
+
+/* ---------- brand assets (self-contained SVG) ---------- */
+const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="logo-svg w-full h-full">
+<defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#ff2e63"/></linearGradient></defs>
+<path d="M10 8 L24 14 Q32 10 40 14 L54 8 L50 24 Q56 32 52 40 L32 58 L12 40 Q8 32 14 24 Z" fill="rgba(168,85,247,.09)" stroke="url(#lgA)" stroke-width="3" stroke-linejoin="round"/>
+<path d="M20 30 L28 34" stroke="#ff2e63" stroke-width="3" stroke-linecap="round"/>
+<path d="M44 30 L36 34" stroke="#ff2e63" stroke-width="3" stroke-linecap="round"/>
+<path d="M28 38 L41 44.5 L28 51 Z" fill="url(#lgA)"/>
+<path d="M14 12 L20 15" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+<path d="M50 12 L44 15" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+</svg>`;
+const FALLBACK_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1533"/><stop offset="1" stop-color="#2a0f22"/></linearGradient></defs><rect width="300" height="450" fill="url(#g)"/><path d="M125 195 L185 225 L125 255 Z" fill="none" stroke="#a855f7" stroke-width="5" stroke-linejoin="round" opacity=".8"/><text x="150" y="310" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="700" fill="#6d6395" letter-spacing="4">ANIMIRAI</text></svg>`);
+
+const AV_PALETTES = [
+  {hair:'#a78bfa',hair2:'#7c3aed',bg1:'#2e1065',bg2:'#4c1d95',out:'#1e1b4b'},
+  {hair:'#fb7185',hair2:'#e11d48',bg1:'#4c0519',bg2:'#881337',out:'#3f0d1f'},
+  {hair:'#67e8f9',hair2:'#0891b2',bg1:'#083344',bg2:'#155e75',out:'#0c2431'},
+  {hair:'#fcd34d',hair2:'#d97706',bg1:'#451a03',bg2:'#78350f',out:'#2d1602'},
+  {hair:'#6ee7b7',hair2:'#059669',bg1:'#022c22',bg2:'#065f46',out:'#052e22'},
+  {hair:'#f9a8d4',hair2:'#db2777',bg1:'#500724',bg2:'#831843',out:'#3b0a24'},
+  {hair:'#e2e8f0',hair2:'#94a3b8',bg1:'#1e293b',bg2:'#334155',out:'#0f172a'},
+  {hair:'#818cf8',hair2:'#4f46e5',bg1:'#1e1b4b',bg2:'#312e81',out:'#14123a'}
+];
+const HAIR_SPIKY = 'M24 46 Q22 16 48 14 Q74 16 72 46 L66 37 L62 46 L56 35 L50 44 L48 33 L46 44 L40 35 L34 46 L30 37 Z';
+const HAIR_BOB   = 'M24 58 Q16 14 48 12 Q80 14 72 58 L66 60 Q71 36 58 31 Q50 28 48 37 Q46 28 38 31 Q25 36 30 60 Z';
+function avatarSVG(i){
+  const p = AV_PALETTES[i % 8], style = i % 4;
+  const hair = (style === 0 || style === 3) ? HAIR_SPIKY : HAIR_BOB;
+  const strands = style === 2 ? '<path d="M24 50 Q19 70 25 82 L31 76 Q27 63 29 52 Z M72 50 Q77 70 71 82 L65 76 Q69 63 67 52 Z" fill="url(#h)"/>' : '';
+  const pony = style === 3 ? `<path d="M70 22 Q84 34 79 56 L72 52 Q77 36 66 27 Z" fill="url(#h)"/><circle cx="70" cy="24" r="4" fill="${p.hair2}"/>` : '';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p.bg1}"/><stop offset="1" stop-color="${p.bg2}"/></linearGradient><linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.hair}"/><stop offset="1" stop-color="${p.hair2}"/></linearGradient></defs><rect width="96" height="96" rx="20" fill="url(#b)"/><circle cx="78" cy="18" r="1.6" fill="#fff" opacity=".7"/><circle cx="16" cy="30" r="1.2" fill="#fff" opacity=".5"/><circle cx="84" cy="52" r="1.2" fill="#fff" opacity=".4"/><path d="M14 96 Q16 74 48 72 Q80 74 82 96 Z" fill="${p.out}"/><path d="M40 76 L48 88 L56 76 L52 74 L48 80 L44 74 Z" fill="#f1f5f9"/><circle cx="48" cy="46" r="24" fill="#ffd9c2"/>${strands}<path d="${hair}" fill="url(#h)"/>${pony}<path d="M30 26 Q40 18 56 20" stroke="#fff" stroke-width="2.5" fill="none" opacity=".3" stroke-linecap="round"/><rect x="35" y="47" width="7.5" height="11" rx="3.75" fill="#241a3d"/><rect x="53.5" y="47" width="7.5" height="11" rx="3.75" fill="#241a3d"/><circle cx="37.5" cy="50" r="1.7" fill="#fff"/><circle cx="56" cy="50" r="1.7" fill="#fff"/><ellipse cx="31" cy="58" rx="4" ry="2.2" fill="#ff8fa3" opacity=".55"/><ellipse cx="65" cy="58" rx="4" ry="2.2" fill="#ff8fa3" opacity=".55"/><path d="M44 62 Q48 66 52 62" stroke="#c2665c" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+}
+const AVATARS = Array.from({length:8}, (_, i) => avatarSVG(i));
+
+/* ---------- servers ---------- */
+const SERVERS = [
+  {key:'megaplay',  name:'MEGACLOUD', icon:'fa-cloud',          tag:'Recommended', url:(id,ep,l)=>`https://megaplay.buzz/stream/${id}/${ep}/${l}`},
+  {key:'zokoanime', name:'ZOKOANIME', icon:'fa-bolt',           tag:'Alternate',   url:(id,ep,l)=>`https://zokoanime.video/stream/${id}/${ep}/${l}`},
+  {key:'vidnest',   name:'VIDNEST',   icon:'fa-shield-halved',  tag:'Backup',      url:(id,ep,l)=>`https://vidnest.fun/anime/${id}/${ep}/${l}`}
+];
+const serverByKey = k => SERVERS.find(s => s.key === k) || SERVERS[0];
+
+/* ---------- persistent store ---------- */
+const LS_KEY = 'animirai.store.v1';
+const defaultStore = () => ({
+  profile:{name:'Guest', avatar:'preset:0', custom:''},
+  list:{}, history:{}, prefs:{server:'megaplay', lang:'sub'}, requests:[]
+});
+function loadStore(){
+  try{
+    const raw = localStorage.getItem(LS_KEY); if(!raw) return defaultStore();
+    const p = JSON.parse(raw), d = defaultStore();
+    return {...d, ...p, profile:{...d.profile, ...(p.profile||{})}, prefs:{...d.prefs, ...(p.prefs||{})},
+      list:p.list||{}, history:p.history||{}, requests:p.requests||[]};
+  }catch(e){ return defaultStore(); }
+}
+let store = loadStore();
+function saveStore(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(store)); }catch(e){} }
+function avatarSrc(){
+  const p = store.profile;
+  if(p.avatar === 'custom' && p.custom) return p.custom;
+  const i = parseInt(String(p.avatar).split(':')[1] || '0', 10);
+  return AVATARS[isNaN(i) ? 0 : i % 8];
+}
+const episodeCount = m => m.episodes || (m.nextAiringEpisode ? Math.max(1, m.nextAiringEpisode.episode - 1) : 12);
+const snapshot = m => ({id:m.id, title:titleOf(m), cover:(m.coverImage && (m.coverImage.extraLarge || m.coverImage.large)) || '', year:m.seasonYear||null, format:m.format||'', episodes:m.episodes||null, score:m.averageScore||null});
+
+/* ---------- AniList API ---------- */
+const API = 'https://graphql.anilist.co';
+const CORE = `fragment core on Media { id title{romaji english} coverImage{extraLarge large color} bannerImage episodes status averageScore format seasonYear genres description(asHtml:false) nextAiringEpisode{episode airingAt} }`;
+const HOME_Q = `query($season:MediaSeason,$year:Int){
+  trending:Page(perPage:10){media(type:ANIME,sort:TRENDING_DESC,isAdult:false){...core}}
+  season:Page(perPage:16){media(type:ANIME,season:$season,seasonYear:$year,sort:POPULARITY_DESC,isAdult:false){...core}}
+  airing:Page(perPage:16){media(type:ANIME,status:RELEASING,sort:SCORE_DESC,isAdult:false){...core}}
+  popular:Page(perPage:16){media(type:ANIME,sort:POPULARITY_DESC,isAdult:false){...core}}
+}` + CORE;
+const DETAIL_Q = `query($id:Int){Media(id:$id,type:ANIME){
+  id title{romaji english native} description(asHtml:false)
+  coverImage{extraLarge large color} bannerImage
+  episodes duration status averageScore meanScore popularity favourites
+  format season seasonYear startDate{year} genres
+  studios(isMain:true){nodes{name}} nextAiringEpisode{episode airingAt}
+  trailer{id site thumbnail}
+  recommendations(perPage:12,sort:RATING_DESC){nodes{mediaRecommendation{id title{romaji english} coverImage{extraLarge large color} format seasonYear episodes averageScore}}}
+}}`;
+const SEARCH_Q = `query($q:String,$genres:[String],$sort:[MediaSort],$season:MediaSeason,$year:Int,$page:Int){
+  Page(page:$page,perPage:24){ pageInfo{hasNextPage currentPage}
+  media(type:ANIME,search:$q,genre_in:$genres,sort:$sort,season:$season,seasonYear:$year,isAdult:false){...core} }
+}` + CORE;
+const AC_Q = `query($q:String){Page(perPage:6){media(type:ANIME,search:$q,sort:SEARCH_MATCH,isAdult:false){id title{romaji english} coverImage{large} format seasonYear episodes averageScore}}}`;
+const RANDOM_Q = `query($p:Int){Page(page:$p,perPage:20){media(type:ANIME,sort:POPULARITY_DESC,isAdult:false){id title{romaji english} coverImage{extraLarge large color} format seasonYear episodes averageScore}}}`;
+
+const apiMemCache = new Map();
+const mediaIndex = new Map();
+function registerMedia(list){ (list||[]).forEach(m => { if(m && m.id) mediaIndex.set(m.id, m); }); }
+async function gql(query, variables = {}, ttl = 5 * 60 * 1000){
+  const key = JSON.stringify([query, variables]);
+  const hit = apiMemCache.get(key);
+  if(hit && Date.now() - hit.t < ttl) return hit.d;
+  let attempt = 0;
+  for(;;){
+    try{
+      const res = await fetch(API, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify({query, variables})});
+      if(res.status === 429 && attempt < 2){ await sleep((+res.headers.get('Retry-After') || 4) * 1000); attempt++; continue; }
+      if(!res.ok) throw new Error('AniList HTTP ' + res.status);
+      const json = await res.json();
+      if(json.errors) throw new Error(json.errors[0].message || 'AniList API error');
+      apiMemCache.set(key, {t:Date.now(), d:json.data});
+      return json.data;
+    }catch(err){
+      if(attempt < 1){ attempt++; await sleep(900); continue; }
+      throw err;
+    }
+  }
+}
+let genresList = ['Action','Adventure','Comedy','Drama','Ecchi','Fantasy','Horror','Mahou Shoujo','Mecha','Music','Mystery','Psychological','Romance','Sci-Fi','Slice of Life','Sports','Supernatural','Thriller'];
+
+/* ---------- toasts ---------- */
+const TOAST_ICON = {success:'fa-circle-check', error:'fa-circle-xmark', info:'fa-circle-info'};
+function toast(msg, type = 'success', action){
+  const root = $('#toasts');
+  const el = document.createElement('div');
+  el.className = 'toast toast-' + type;
+  el.innerHTML = `<i class="fa-solid ${TOAST_ICON[type]} text-lg"></i><div class="flex-1 text-sm font-medium">${esc(msg)}</div>` +
+    (action ? `<button class="toast-act">${esc(action.label)}</button>` : '') +
+    `<button class="toast-x" aria-label="Dismiss"><i class="fa-solid fa-xmark"></i></button>`;
+  root.appendChild(el);
+  const kill = () => { el.classList.add('out'); setTimeout(() => el.remove(), 320); };
+  el.querySelector('.toast-x').onclick = kill;
+  if(action) el.querySelector('.toast-act').onclick = () => { action.fn(); kill(); };
+  setTimeout(kill, action ? 6500 : 3800);
+  while(root.children.length > 4) root.firstChild.remove();
+}
+
+/* ---------- modal / drawer / scroll-lock ---------- */
+function lockScroll(){ document.body.style.overflow = 'hidden'; }
+function unlockScroll(){
+  if(!$('.modal-root.open') && !$('#drawer').classList.contains('open')) document.body.style.overflow = '';
+}
+function openModal(id){ const m = $('#'+id); m.classList.add('open'); m.setAttribute('aria-hidden','false'); lockScroll(); }
+function closeModal(id){
+  const m = $('#'+id); m.classList.remove('open'); m.setAttribute('aria-hidden','true');
+  if(id === 'modal-trailer') $('#trailerBox').innerHTML = '';
+  unlockScroll();
+}
+function openDrawer(){ $('#drawer').classList.add('open'); $('#drawerScrim').classList.add('open'); $('#drawer').setAttribute('aria-hidden','false'); lockScroll(); }
+function closeDrawer(){ $('#drawer').classList.remove('open'); $('#drawerScrim').classList.remove('open'); $('#drawer').setAttribute('aria-hidden','true'); unlockScroll(); }
+let confirmCb = null;
+function openConfirm(title, msg, label, cb){
+  $('#confirmTitle').textContent = title; $('#confirmMsg').textContent = msg;
+  $('#confirmYes').textContent = label; confirmCb = cb; openModal('modal-confirm');
+}
+
+/* ---------- watchlist & history ops ---------- */
+function syncBookmarkUI(id){
+  const inList = !!store.list[id];
+  $$(`[data-bookmark="${id}"]`).forEach(btn => {
+    const ic = btn.querySelector('i');
+    if(ic) ic.className = (inList ? 'fa-solid' : 'fa-regular') + ' fa-bookmark';
+    btn.classList.toggle('saved', inList);
+    const lbl = btn.querySelector('.bmk-label');
+    if(lbl) lbl.textContent = inList ? 'In Your List' : 'My List';
+  });
+  if(watchCtx && watchCtx.id === id && watchCtx.data) renderWatchListControls();
+  if($('#modal-profile').classList.contains('open')) renderProfile();
+}
+function setListStatus(id, status, media){
+  const snap = (media && snapshot(media)) || (store.list[id] && store.list[id].snap) || (mediaIndex.get(id) && snapshot(mediaIndex.get(id)));
+  if(!snap){ toast('Could not save — open the title once first.', 'error'); return; }
+  const prev = store.list[id];
+  store.list[id] = {status, snap, addedAt:(prev && prev.addedAt) || Date.now(), updatedAt:Date.now()};
+  saveStore(); syncBookmarkUI(id);
+  const st = LIST_STATUSES.find(s => s.key === status);
+  toast(`“${snap.title}” → ${st.label}`);
+}
+function removeList(id){
+  const old = store.list[id]; if(!old) return;
+  delete store.list[id]; saveStore(); syncBookmarkUI(id);
+  toast('Removed from your list', 'info', {label:'Undo', fn:() => { store.list[id] = old; saveStore(); syncBookmarkUI(id); }});
+}
+function toggleBookmark(id){
+  if(store.list[id]) removeList(id);
+  else{
+    const m = mediaIndex.get(id);
+    if(m) setListStatus(id, 'plan', m);
+    else gql(DETAIL_Q, {id}).then(d => setListStatus(id, 'plan', d.Media)).catch(() => toast('Network error — try again.', 'error'));
+  }
+}
+function removeHistory(id){
+  const old = store.history[id]; if(!old) return;
+  delete store.history[id]; saveStore(); renderContinueRow();
+  if($('#modal-profile').classList.contains('open')) renderProfile();
+  toast('Removed from Continue Watching', 'info', {label:'Undo', fn:() => {
+    store.history[id] = old; saveStore(); renderContinueRow();
+    if($('#modal-profile').classList.contains('open')) renderProfile();
+  }});
+}
+function saveWatchHistory(){
+  if(!watchCtx || !watchCtx.data) return;
+  const m = watchCtx.data;
+  store.history[m.id] = {
+    id:m.id, title:titleOf(m),
+    cover:(m.coverImage && (m.coverImage.extraLarge || m.coverImage.large)) || '',
+    banner:m.bannerImage || '', ep:watchCtx.ep, total:episodeCount(m),
+    server:watchCtx.server, lang:watchCtx.lang, updatedAt:Date.now()
+  };
+  store.prefs.server = watchCtx.server; store.prefs.lang = watchCtx.lang;
+  saveStore();
+}
+
+/* ---------- shared HTML builders ---------- */
+function metaChips(m){
+  const st = STATUS_META[m.status] || {label:m.status||'?', cls:'text-slate-400', dot:'#94a3b8'};
+  return `
+    ${m.averageScore ? `<span class="flex items-center gap-1.5 text-gold font-bold text-xs"><i class="fa-solid fa-star"></i>${fmtScore(m.averageScore)}</span>` : ''}
+    ${m.format ? `<span class="flex items-center gap-1.5 text-xs font-semibold text-slate-300"><i class="fa-solid ${FORMAT_ICON[m.format]||'fa-tv'} text-vio-soft"></i>${esc(m.format.replace('_',' '))}</span>` : ''}
+    <span class="flex items-center gap-1.5 text-xs font-semibold text-slate-300"><i class="fa-solid fa-compact-disc text-cy"></i>${episodeCount(m)} eps</span>
+    ${m.seasonYear ? `<span class="text-xs font-semibold text-slate-400">${m.seasonYear}</span>` : ''}
+    <span class="flex items-center gap-1.5 text-xs font-bold ${st.cls}"><span class="w-1.5 h-1.5 rounded-full" style="background:${st.dot};box-shadow:0 0 8px ${st.dot}"></span>${st.label}</span>`;
+}
+function cardHTML(m, opts = {}){
+  if(!m || !m.id) return '';
+  registerMedia([m]);
+  const color = (m.coverImage && m.coverImage.color) || '#a855f7';
+  const cover = (m.coverImage && (m.coverImage.extraLarge || m.coverImage.large)) || FALLBACK_IMG;
+  const inList = !!store.list[m.id];
+  const t = titleOf(m);
+  return `
+  <article class="anime-card reveal" style="--c:${esc(color)};transition-delay:${(opts.i||0)%8*45}ms" data-action="open-anime" data-id="${m.id}" role="button" tabindex="0" aria-label="Watch ${esc(t)}">
+    <div class="poster">
+      <img src="${esc(cover)}" alt="${esc(t)}" loading="lazy" decoding="async">
+      <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent"></div>
+      ${m.averageScore ? `<span class="badge top-2 left-2 bg-black/60 text-gold border border-gold/30"><i class="fa-solid fa-star mr-1"></i>${fmtScore(m.averageScore)}</span>` : ''}
+      <button class="bmk ${inList?'saved':''}" data-action="bookmark" data-id="${m.id}" data-bookmark="${m.id}" aria-label="Toggle watchlist">
+        <i class="${inList?'fa-solid':'fa-regular'} fa-bookmark"></i>
+      </button>
+      <div class="play-bubble"><i class="fa-solid fa-play ml-0.5"></i></div>
+      <div class="absolute bottom-0 inset-x-0 p-2.5 z-[2]">
+        <h3 class="text-[13px] font-semibold text-white leading-snug line-clamp-2">${esc(t)}</h3>
+        <p class="text-[11px] text-slate-400 mt-1 font-medium">${m.seasonYear||'—'} · ${episodeCount(m)} eps${m.format ? ' · ' + esc(m.format.replace('_',' ')) : ''}</p>
+      </div>
+    </div>
+  </article>`;
+}
+function skeletonCards(n, grid){
+  const one = `<div class="${grid?'':'flex-none w-[168px]'}"><div class="sk aspect-[2/3]"></div><div class="sk h-3.5 mt-2.5 !rounded-md w-11/12"></div><div class="sk h-3 mt-1.5 !rounded-md w-2/3"></div></div>`;
+  return Array.from({length:n}, () => one).join('');
+}
+function errorPanel(msg, retryAction, extra){
+  return `<div class="glass rounded-2xl p-10 text-center max-w-lg mx-auto my-10">
+    <div class="w-14 h-14 mx-auto rounded-2xl grid place-items-center bg-crim/15 border border-crim/40 text-crim text-2xl mb-4"><i class="fa-solid fa-triangle-exclamation"></i></div>
+    <h3 class="font-display font-bold text-lg text-white">Signal lost</h3>
+    <p class="text-sm text-slate-400 mt-2">${esc(msg)}</p>
+    <button class="btn-primary rounded-xl px-6 py-2.5 text-sm font-bold mt-5" data-action="${retryAction}" ${extra||''}><i class="fa-solid fa-rotate-right mr-2"></i>Retry</button>
+  </div>`;
+}
+
+/* ---------- reveal on scroll ---------- */
+const revealIO = new IntersectionObserver(entries => {
+  entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); revealIO.unobserve(en.target); } });
+}, {threshold:.08, rootMargin:'0px 0px -20px 0px'});
+function observeReveals(root){ $$('.reveal:not(.in)', root).forEach(el => revealIO.observe(el)); }
+
+/* ============================================================
+   ROUTER
+   ============================================================ */
+let currentView = 'home', homeScroll = 0, homeData = null;
+let browseState = null, watchCtx = null;
+function parseRoute(){
+  const h = (location.hash || '#/').replace(/^#/, '');
+  const [path, qs] = h.split('?');
+  const params = new URLSearchParams(qs || '');
+  const seg = path.split('/').filter(Boolean);
+  if(seg[0] === 'watch' && seg[1]) return {view:'watch', id:+seg[1], params};
+  if(seg[0] === 'browse') return {view:'browse', params};
+  return {view:'home', params};
+}
+function nav(hash){ if(location.hash === hash) route(); else location.hash = hash; }
+function route(){
+  const r = parseRoute();
+  closeDrawer(); closeSearchUI();
+  stopHero();
+  if(currentView === 'home') homeScroll = window.scrollY;
+  if(currentView === 'watch'){ const f = $('#playerFrame'); if(f) f.src = 'about:blank'; }
+  const prev = currentView; currentView = r.view;
+  ['home','browse','watch'].forEach(v => $('#view-' + v).classList.toggle('hidden', v !== r.view));
+  updateDrawerActive();
+  if(r.view === 'home'){ renderHome(); window.scrollTo(0, prev !== 'home' ? homeScroll : 0); }
+  else if(r.view === 'browse'){ window.scrollTo(0, 0); renderBrowse(r.params); }
+  else{
+    window.scrollTo(0, 0);
+    if(watchCtx && watchCtx.id === r.id && watchCtx.data){ applyWatchParams(r.params); setPlayer(); }
+    else renderWatch(r.id, r.params);
+  }
+}
+window.addEventListener('hashchange', route);
+
+function updateDrawerActive(){
+  const r = parseRoute();
+  $$('#drawer .dnav[data-nav]').forEach(b => b.classList.remove('on'));
+  let key = null;
+  if(r.view === 'home') key = 'home';
+  else if(r.view === 'browse'){
+    if(r.params.get('genre')) key = 'genres';
+    else if(r.params.get('sort') === 'TRENDING_DESC') key = 'trending';
+    else key = 'popular';
+  }
+  if(key){ const b = $(`#drawer .dnav[data-nav="${key}"]`); if(b) b.classList.add('on'); }
+}
+
+/* ============================================================
+   HOME
+   ============================================================ */
+let heroItems = [], heroIdx = 0, heroTimer = null;
+function stopHero(){ if(heroTimer){ clearInterval(heroTimer); heroTimer = null; } }
+function startHeroTimer(){
+  stopHero();
+  if(heroItems.length < 2) return;
+  heroTimer = setInterval(() => { if(!document.hidden) activateHero(heroIdx + 1); }, 7000);
+}
+function activateHero(i){
+  const n = heroItems.length; if(!n) return;
+  heroIdx = ((i % n) + n) % n;
+  $$('#heroSec .hero-slide').forEach((s, k) => s.classList.toggle('active', k === heroIdx));
+  $$('#heroSec .hero-dot').forEach((d, k) => {
+    d.classList.toggle('on', k === heroIdx);
+    const bar = d.querySelector('span');
+    bar.classList.remove('run');
+    if(k === heroIdx){ void bar.offsetWidth; bar.classList.add('run'); }
+  });
+}
+function heroSlideHTML(m, i){
+  registerMedia([m]);
+  const bg = m.bannerImage || (m.coverImage && m.coverImage.extraLarge) || FALLBACK_IMG;
+  const desc = cleanDesc(m.description);
+  const h = store.history[m.id];
+  const inList = !!store.list[m.id];
+  const genres = (m.genres || []).slice(0, 3);
+  return `
+  <div class="hero-slide ${i===0?'active':''}" data-slide="${i}">
+    <img class="bg" src="${esc(bg)}" alt="" ${i===0?'':'loading="lazy"'} decoding="async">
+    <div class="hero-scrim"></div>
+    <div class="hero-content mx-auto w-full max-w-[1440px] lg:!pl-10">
+      <div class="hero-anim"><span class="rank-pill"><i class="fa-solid fa-fire"></i>#${i+1} Spotlight</span></div>
+      <h2 class="hero-anim d1 font-display font-bold text-white leading-[1.08] mt-4 text-[1.9rem] sm:text-[2.6rem] lg:text-[3.2rem] line-clamp-2 drop-shadow-lg">${esc(titleOf(m))}</h2>
+      <div class="hero-anim d2 flex items-center gap-4 flex-wrap mt-4">${metaChips(m)}</div>
+      <div class="hero-anim d2 flex gap-2 mt-3 flex-wrap">${genres.map(g => `<button class="chip !text-[11px]" data-action="genre-nav" data-genre="${esc(g)}">${esc(g)}</button>`).join('')}</div>
+      <p class="hero-anim d3 hidden sm:block text-sm text-slate-300/90 leading-relaxed mt-4 line-clamp-3 max-w-xl">${esc(desc.slice(0, 260))}${desc.length > 260 ? '…' : ''}</p>
+      <div class="hero-anim d4 flex items-center gap-3 mt-6 flex-wrap">
+        <button class="btn-primary rounded-xl px-7 py-3 text-sm font-bold" data-action="open-anime" data-id="${m.id}">
+          <i class="fa-solid fa-play mr-2"></i>${h ? 'Resume EP ' + h.ep : 'Watch Now'}
+        </button>
+        <button class="btn-ghost rounded-xl px-5 py-3 text-sm font-bold" data-action="bookmark" data-id="${m.id}" data-bookmark="${m.id}">
+          <i class="${inList?'fa-solid':'fa-regular'} fa-bookmark mr-2"></i><span class="bmk-label">${inList?'In Your List':'My List'}</span>
+        </button>
+      </div>
+    </div>
+  </div>`;
+}
+function buildHero(items){
+  heroItems = items.slice(0, 8); heroIdx = 0;
+  const sec = $('#heroSec'); if(!sec || !heroItems.length) return;
+  sec.innerHTML = heroItems.map(heroSlideHTML).join('') + `
+    <div class="absolute bottom-5 inset-x-0 z-[3] flex items-center justify-center sm:justify-end gap-4 px-5 lg:px-10 max-w-[1440px] mx-auto">
+      <div class="flex items-center gap-2">${heroItems.map((_, i) => `<button class="hero-dot ${i===0?'on':''}" data-action="hero-dot" data-idx="${i}" aria-label="Spotlight ${i+1}"><span></span></button>`).join('')}</div>
+      <div class="hidden sm:flex gap-2">
+        <button class="icon-btn !w-9 !h-9 !rounded-full" data-action="hero-prev" aria-label="Previous spotlight"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+        <button class="icon-btn !w-9 !h-9 !rounded-full" data-action="hero-next" aria-label="Next spotlight"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+      </div>
+    </div>`;
+  activateHero(0); startHeroTimer();
+  sec.addEventListener('mouseenter', stopHero);
+  sec.addEventListener('mouseleave', () => { activateHero(heroIdx); startHeroTimer(); });
+  let tx = null;
+  sec.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+  sec.addEventListener('touchend', e => {
+    if(tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx; tx = null;
+    if(Math.abs(dx) > 45){ activateHero(heroIdx + (dx < 0 ? 1 : -1)); startHeroTimer(); }
+  }, {passive:true});
+}
+function rowSection(id, eyebrow, title, items, hash){
+  if(!items || !items.length) return '';
+  return `
+  <section class="reveal" id="sec-${id}">
+    <div class="flex items-center gap-3 mb-4 flex-wrap">
+      <span class="sec-bar"></span>
+      <div class="mr-auto">
+        <p class="text-[10px] tracking-[.3em] font-bold text-vio-soft">${esc(eyebrow)}</p>
+        <h2 class="font-display font-bold text-xl sm:text-2xl text-white">${esc(title)}</h2>
+      </div>
+      <div class="hidden md:flex gap-2">
+        <button class="icon-btn !w-9 !h-9" data-action="row-prev" data-target="row-${id}" aria-label="Scroll left"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+        <button class="icon-btn !w-9 !h-9" data-action="row-next" data-target="row-${id}" aria-label="Scroll right"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+      </div>
+      <button class="text-xs font-bold text-vio-soft hover:text-crim transition flex items-center gap-1.5" data-action="go" data-hash="${esc(hash)}">View All<i class="fa-solid fa-arrow-right text-[10px]"></i></button>
+    </div>
+    <div class="row-scroll scroll-thin" id="row-${id}">${items.map((m, i) => cardHTML(m, {i})).join('')}</div>
+  </section>`;
+}
+function cwCardHTML(h){
+  const pct = clampN(Math.round(h.ep / Math.max(1, h.total) * 100), 2, 100);
+  const img = h.banner || h.cover || FALLBACK_IMG;
+  return `
+  <article class="cw-card reveal" data-action="resume" data-id="${h.id}" role="button" tabindex="0" aria-label="Resume ${esc(h.title)}">
+    <div class="relative aspect-video overflow-hidden">
+      <img src="${esc(img)}" alt="" loading="lazy" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0c0a18] via-black/30 to-black/10"></div>
+      <div class="play-bubble !w-11 !h-11" style="opacity:1;transform:translate(-50%,-50%) scale(1);background:rgba(7,6,14,.65);backdrop-filter:blur(6px);border:1px solid rgba(168,85,247,.6)"><i class="fa-solid fa-play ml-0.5 text-sm"></i></div>
+      <button class="bmk !opacity-100 hover:!text-crim hover:!border-crim" data-action="remove-history" data-id="${h.id}" aria-label="Remove from continue watching"><i class="fa-solid fa-xmark"></i></button>
+      <span class="badge bottom-2.5 left-2.5 bg-black/70 text-white border border-vio/40">EP ${h.ep} <span class="text-slate-400">/ ${h.total}</span></span>
+      <div class="absolute bottom-0 inset-x-0 h-[3px] bg-white/10"><div class="h-full bg-gradient-to-r from-vio to-crim" style="width:${pct}%"></div></div>
+    </div>
+    <div class="p-3">
+      <h3 class="text-[13px] font-semibold text-white line-clamp-1">${esc(h.title)}</h3>
+      <p class="text-[10px] text-slate-500 font-bold mt-1 tracking-wide">${esc(serverByKey(h.server).name)} · ${h.lang.toUpperCase()} · ${timeAgo(h.updatedAt)}</p>
+    </div>
+  </article>`;
+}
+function continueHTML(){
+  const items = Object.values(store.history).sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 12);
+  if(!items.length) return '<section id="cwSec" class="hidden"></section>';
+  return `
+  <section id="cwSec" class="reveal">
+    <div class="flex items-center gap-3 mb-4">
+      <span class="sec-bar"></span>
+      <div class="mr-auto">
+        <p class="text-[10px] tracking-[.3em] font-bold text-gold">PICK UP WHERE YOU LEFT OFF</p>
+        <h2 class="font-display font-bold text-xl sm:text-2xl text-white">Continue Watching</h2>
+      </div>
+      <button class="text-xs font-bold text-vio-soft hover:text-crim transition flex items-center gap-1.5" data-action="open-profile" data-tab="history">All History<i class="fa-solid fa-arrow-right text-[10px]"></i></button>
+    </div>
+    <div class="row-scroll scroll-thin" id="row-cw">${items.map(cwCardHTML).join('')}</div>
+  </section>`;
+}
+function renderContinueRow(){
+  const sec = $('#cwSec'); if(!sec) return;
+  const items = Object.values(store.history).sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 12);
+  if(!items.length){ sec.classList.add('hidden'); sec.innerHTML = ''; return; }
+  sec.classList.remove('hidden');
+  sec.innerHTML = `
+    <div class="flex items-center gap-3 mb-4">
+      <span class="sec-bar"></span>
+      <div class="mr-auto">
+        <p class="text-[10px] tracking-[.3em] font-bold text-gold">PICK UP WHERE YOU LEFT OFF</p>
+        <h2 class="font-display font-bold text-xl sm:text-2xl text-white">Continue Watching</h2>
+      </div>
+      <button class="text-xs font-bold text-vio-soft hover:text-crim transition flex items-center gap-1.5" data-action="open-profile" data-tab="history">All History<i class="fa-solid fa-arrow-right text-[10px]"></i></button>
+    </div>
+    <div class="row-scroll scroll-thin" id="row-cw">${items.map(cwCardHTML).join('')}</div>`;
+  $$('.reveal', sec).forEach(el => el.classList.add('in'));
+}
+function genreCloudHTML(){
+  return `
+  <section class="reveal">
+    <div class="flex items-center gap-3 mb-5">
+      <span class="sec-bar"></span>
+      <div>
+        <p class="text-[10px] tracking-[.3em] font-bold text-cy">FIND YOUR MOOD</p>
+        <h2 class="font-display font-bold text-xl sm:text-2xl text-white">Browse by Genre</h2>
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-2.5" id="homeGenreCloud">
+      ${genresList.map(g => `<button class="chip !px-4 !py-2 !text-[13px]" data-action="genre-nav" data-genre="${esc(g)}"><i class="fa-solid fa-tag mr-1.5 text-vio-soft text-[10px]"></i>${esc(g)}</button>`).join('')}
+    </div>
+  </section>`;
+}
+function paintHome(d){
+  homeData = d;
+  registerMedia([...d.trending.media, ...d.season.media, ...d.airing.media, ...d.popular.media]);
+  const seasonHash = `#/browse?season=${CUR_SEASON}&year=${CUR_YEAR}&sort=POPULARITY_DESC&label=${encodeURIComponent(cap(CUR_SEASON) + ' ' + CUR_YEAR + ' Season')}`;
+  $('#view-home').innerHTML = `
+    <section id="heroSec" class="hero -mt-[68px] pt-[68px]" aria-label="Trending spotlight"></section>
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-12 pb-20 relative z-10 mt-8 lg:-mt-10">
+      ${continueHTML()}
+      ${rowSection('season', 'CURRENT SEASON', 'Popular This Season', d.season.media, seasonHash)}
+      ${rowSection('airing', 'HIGHEST RATED ON AIR', 'Top Airing', d.airing.media, '#/browse?sort=SCORE_DESC&label=Top%20Airing')}
+      ${rowSection('popular', 'ALL-TIME FAN FAVORITES', 'Most Popular', d.popular.media, '#/browse?sort=POPULARITY_DESC&label=Most%20Popular')}
+      ${genreCloudHTML()}
+    </div>`;
+  buildHero(d.trending.media);
+  observeReveals($('#view-home'));
+}
+function homeSkeleton(){
+  $('#view-home').innerHTML = `
+    <div class="hero -mt-[68px] pt-[68px]"><div class="sk !rounded-none w-full h-full"></div>
+      <div class="absolute bottom-16 left-5 lg:left-10 space-y-4 w-[min(560px,85vw)]">
+        <div class="sk h-6 w-32 !rounded-full"></div><div class="sk h-12 w-full"></div><div class="sk h-4 w-3/4"></div>
+        <div class="flex gap-3"><div class="sk h-11 w-36 !rounded-xl"></div><div class="sk h-11 w-32 !rounded-xl"></div></div>
+      </div>
+    </div>
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 mt-10 space-y-12 pb-20">
+      ${[0,1,2].map(() => `<div><div class="sk h-7 w-56 mb-5"></div><div class="flex gap-4 overflow-hidden">${skeletonCards(8)}</div></div>`).join('')}
+    </div>`;
+}
+async function renderHome(){
+  if(homeData){ paintHome(homeData); return; }
+  homeSkeleton();
+  try{
+    const d = await gql(HOME_Q, {season:CUR_SEASON, year:CUR_YEAR}, 10 * 60 * 1000);
+    if(currentView !== 'home') { homeData = d; return; }
+    paintHome(d);
+  }catch(err){
+    $('#view-home').innerHTML = `<div class="pt-16 px-4">${errorPanel('Could not reach AniList: ' + err.message, 'home-retry')}</div>`;
+  }
+}
+
+/* ============================================================
+   BROWSE / SEARCH / FILTER
+   ============================================================ */
+function browseHashFromState(s){
+  const p = new URLSearchParams();
+  if(s.q) p.set('q', s.q);
+  if(s.genres.length) p.set('genre', s.genres.join(','));
+  if(s.sort && s.sort !== 'POPULARITY_DESC') p.set('sort', s.sort);
+  if(s.season) p.set('season', s.season);
+  if(s.year) p.set('year', s.year);
+  return '#/browse' + (p.toString() ? '?' + p.toString() : '');
+}
+function browseLabel(s){
+  if(s.q) return `Search: “${s.q}”`;
+  if(s.genres.length) return s.genres.join(' + ');
+  if(s.season && s.year) return `${cap(s.season)} ${s.year} Season`;
+  return {POPULARITY_DESC:'Most Popular', TRENDING_DESC:'Trending Now', SCORE_DESC:'Top Rated', START_DATE_DESC:'Newest Releases', FAVOURITES_DESC:'Most Favorited'}[s.sort] || 'Discover';
+}
+function renderGenreChips(){
+  $('#genreChips').innerHTML = genresList.map(g =>
+    `<button class="chip ${browseState && browseState.genres.includes(g) ? 'on' : ''}" data-action="genre-toggle" data-genre="${esc(g)}">${esc(g)}</button>`).join('');
+}
+function syncBrowseControls(){
+  $('#fSearch').value = browseState.q;
+  $('#fSort').value = browseState.sort;
+  $('#fSeason').value = browseState.season;
+  $('#fYear').value = browseState.year;
+  $('#browseTitle').textContent = browseLabel(browseState);
+  renderGenreChips();
+}
+function renderBrowse(params){
+  browseState = {
+    q:params.get('q') || '', genres:(params.get('genre') || '').split(',').filter(Boolean),
+    sort:params.get('sort') || 'POPULARITY_DESC', season:params.get('season') || '', year:params.get('year') || '',
+    page:1, items:[], hasNext:true, loading:false, label:params.get('label') || ''
+  };
+  if(browseState.label) $('#browseTitle').textContent = browseState.label;
+  syncBrowseControls();
+  if(browseState.label) $('#browseTitle').textContent = browseState.label;
+  fetchBrowse(false);
+}
+function updateBrowseFilters(patch){
+  Object.assign(browseState, patch, {page:1, items:[], hasNext:true, label:''});
+  window.history.replaceState(null, '', browseHashFromState(browseState));
+  syncBrowseControls(); updateDrawerActive(); fetchBrowse(false);
+}
+async function fetchBrowse(append){
+  if(!browseState || browseState.loading) return;
+  browseState.loading = true;
+  const grid = $('#browseGrid'), moreWrap = $('#browseMoreWrap');
+  if(!append){
+    grid.innerHTML = skeletonCards(12, true);
+    moreWrap.innerHTML = ''; $('#browseCount').textContent = 'Loading…';
+  }else{
+    moreWrap.innerHTML = `<div class="spinner !w-8 !h-8"></div>`;
+  }
+  const s = browseState;
+  const vars = {q:s.q || null, genres:s.genres.length ? s.genres : null, sort:[s.sort], season:s.season || null, year:s.year ? +s.year : null, page:s.page};
+  try{
+    const d = await gql(SEARCH_Q, vars);
+    if(browseState !== s) return;
+    const page = d.Page, items = page.media.filter(Boolean);
+    registerMedia(items);
+    const seen = new Set(s.items.map(m => m.id));
+    items.forEach(m => { if(!seen.has(m.id)){ s.items.push(m); seen.add(m.id); } });
+    s.hasNext = page.pageInfo.hasNextPage;
+    const html = items.map((m, i) => cardHTML(m, {i})).join('');
+    if(append) grid.insertAdjacentHTML('beforeend', html);
+    else grid.innerHTML = html || '';
+    if(!s.items.length){
+      grid.innerHTML = `<div class="col-span-full glass rounded-2xl p-12 text-center">
+        <i class="fa-solid fa-ghost text-5xl text-vio-soft/50 mb-4 block"></i>
+        <h3 class="font-display font-bold text-lg text-white">Nothing found in this dimension</h3>
+        <p class="text-sm text-slate-400 mt-2">Try a different keyword, or loosen the genre / season filters.</p>
+        <button class="btn-primary rounded-xl px-6 py-2.5 text-sm font-bold mt-5" data-action="browse-clear"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Clear filters</button>
+      </div>`;
+    }
+    $('#browseCount').textContent = s.items.length ? `${s.items.length} titles loaded` : '';
+    moreWrap.innerHTML = s.hasNext && s.items.length
+      ? `<button class="btn-ghost rounded-xl px-8 py-3 text-sm font-bold" data-action="browse-more"><i class="fa-solid fa-plus mr-2"></i>Load More</button>` : '';
+    observeReveals(grid);
+  }catch(err){
+    if(browseState !== s) return;
+    if(!append) grid.innerHTML = `<div class="col-span-full">${errorPanel(err.message, 'browse-retry')}</div>`;
+    else moreWrap.innerHTML = `<button class="btn-ghost rounded-xl px-6 py-2.5 text-sm font-bold" data-action="browse-more"><i class="fa-solid fa-rotate-right mr-2"></i>Retry</button>`;
+    $('#browseCount').textContent = '';
+  }finally{
+    if(browseState === s) s.loading = false;
+  }
+}
+
+/* ============================================================
+   WATCH / PLAYER
+   ============================================================ */
+function watchHash(){
+  return `#/watch/${watchCtx.id}?ep=${watchCtx.ep}&server=${watchCtx.server}&lang=${watchCtx.lang}`;
+}
+function applyWatchParams(params){
+  const total = episodeCount(watchCtx.data);
+  const h = store.history[watchCtx.id];
+  watchCtx.ep = clampN(+(params.get('ep')) || (h && h.ep) || 1, 1, total);
+  const srv = params.get('server');
+  watchCtx.server = SERVERS.some(s => s.key === srv) ? srv : (h && h.server) || store.prefs.server;
+  const lng = params.get('lang');
+  watchCtx.lang = (lng === 'sub' || lng === 'dub') ? lng : (h && h.lang) || store.prefs.lang;
+}
+function watchSkeleton(){
+  $('#view-watch').innerHTML = `
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-8 pb-20">
+      <div class="sk h-5 w-40 !rounded-md mb-6"></div>
+      <div class="grid lg:grid-cols-[1fr_360px] gap-6">
+        <div class="space-y-5">
+          <div class="sk aspect-video !rounded-2xl"></div>
+          <div class="sk h-24 !rounded-2xl"></div>
+          <div class="sk h-48 !rounded-2xl"></div>
+        </div>
+        <div class="space-y-4"><div class="sk h-72 !rounded-2xl"></div><div class="sk h-40 !rounded-2xl"></div></div>
+      </div>
+    </div>`;
+}
+async function renderWatch(id, params){
+  watchCtx = {id, ep:1, server:store.prefs.server, lang:store.prefs.lang, data:null, rangeStart:1};
+  watchSkeleton();
+  try{
+    const d = await gql(DETAIL_Q, {id});
+    if(!watchCtx || watchCtx.id !== id) return;
+    const m = d.Media;
+    if(!m) throw new Error('Title not found on AniList.');
+    watchCtx.data = m; registerMedia([m]);
+    applyWatchParams(params);
+    paintWatch();
+    setPlayer();
+  }catch(err){
+    $('#view-watch').innerHTML = `<div class="pt-16 px-4">${errorPanel(err.message, 'watch-retry', `data-id="${id}"`)}</div>`;
+  }
+}
+function renderWatchListControls(){
+  const wrap = $('#watchListBtns'); if(!wrap || !watchCtx || !watchCtx.data) return;
+  const cur = store.list[watchCtx.id] && store.list[watchCtx.id].status;
+  wrap.innerHTML = LIST_STATUSES.map(s =>
+    `<button class="wl-btn ${cur === s.key ? 'on' : ''}" data-action="watch-status" data-status="${s.key}">
+      <i class="fa-solid ${s.icon}" style="color:${cur === s.key ? '#fff' : s.color}"></i>${s.label}</button>`).join('') +
+    (cur ? `<button class="col-span-2 text-[11px] font-bold text-slate-500 hover:text-crim transition py-1" data-action="watch-remove-list"><i class="fa-solid fa-trash mr-1.5"></i>Remove from list</button>` : '');
+}
+function paintWatch(){
+  const m = watchCtx.data;
+  const total = episodeCount(m);
+  const st = STATUS_META[m.status] || {label:m.status || '?', cls:'text-slate-400', dot:'#94a3b8'};
+  const studios = (m.studios && m.studios.nodes || []).map(s => s.name).join(', ') || '—';
+  const desc = cleanDesc(m.description) || 'No synopsis available yet for this title.';
+  const recs = (m.recommendations && m.recommendations.nodes || []).map(n => n.mediaRecommendation).filter(Boolean);
+  const banner = m.bannerImage || (m.coverImage && m.coverImage.extraLarge) || '';
+  const cover = (m.coverImage && (m.coverImage.extraLarge || m.coverImage.large)) || FALLBACK_IMG;
+  const airing = m.nextAiringEpisode;
+  $('#view-watch').innerHTML = `
+    ${banner ? `<div class="watch-banner"><img src="${esc(banner)}" alt="" class="w-full h-full object-cover object-center"></div>` : ''}
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-7 pb-20 relative z-10">
+      <div class="flex items-center gap-3 mb-5 flex-wrap">
+        <button class="btn-ghost rounded-xl px-4 py-2 text-xs font-bold" data-action="go" data-hash="#/"><i class="fa-solid fa-chevron-left mr-2"></i>Home</button>
+        <p class="text-[11px] text-slate-500 font-semibold truncate">Home <span class="pipe mx-1">/</span> Watch <span class="pipe mx-1">/</span> <span class="text-vio-soft">${esc(titleOf(m))}</span></p>
+      </div>
+      <div class="grid lg:grid-cols-[minmax(0,1fr)_360px] gap-6 items-start">
+        <div class="space-y-5 min-w-0">
+          <div id="playerShell" class="player-shell loading aspect-video rounded-2xl overflow-hidden bg-black border border-white/10 shadow-[0_30px_80px_-30px_rgba(139,92,246,.45)]">
+            <iframe id="playerFrame" class="absolute inset-0 w-full h-full" src="about:blank" title="Anime video player"
+              allowfullscreen allow="autoplay; fullscreen; encrypted-media; picture-in-picture" referrerpolicy="origin"
+              onload="this.parentNode.classList.remove('loading')"></iframe>
+            <div class="player-loading absolute inset-0 place-items-center bg-panel z-10">
+              <div class="text-center">
+                <div class="spinner mx-auto"></div>
+                <p class="text-xs font-bold text-slate-400 mt-4 tracking-[.2em]" id="playerLoadingText">CONNECTING…</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 text-[11px] text-slate-500 font-semibold px-1">
+            <i class="fa-solid fa-circle-info text-cy"></i>
+            <span>Playback issues? Switch a server below or toggle SUB / DUB — streams are third-party embeds.</span>
+          </div>
+          <div class="glass rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between gap-3 flex-wrap">
+              <div class="min-w-0">
+                <p class="text-[10px] tracking-[.3em] font-bold text-crim">NOW PLAYING</p>
+                <p class="font-display font-bold text-white text-lg truncate"><span id="epLabel">Episode ${watchCtx.ep}</span> <span class="text-slate-500 text-sm font-body font-semibold">· ${esc(titleOf(m))}</span></p>
+              </div>
+              <div class="flex gap-2">
+                <button id="watchPrev" class="icon-btn !w-10 !h-10" data-action="ep-prev" aria-label="Previous episode" title="Previous episode"><i class="fa-solid fa-backward-step"></i></button>
+                <button id="watchNext" class="icon-btn !w-10 !h-10" data-action="ep-next" aria-label="Next episode" title="Next episode"><i class="fa-solid fa-forward-step"></i></button>
+                <button class="icon-btn !w-10 !h-10" data-action="reload-player" aria-label="Reload player" title="Reload player"><i class="fa-solid fa-rotate-right"></i></button>
+                <a id="extLink" class="icon-btn !w-10 !h-10" href="#" target="_blank" rel="noopener" aria-label="Open stream in new tab" title="Open in new tab"><i class="fa-solid fa-arrow-up-right-from-square text-sm"></i></a>
+                <button class="icon-btn !w-10 !h-10" data-action="fullscreen-player" aria-label="Fullscreen" title="Fullscreen"><i class="fa-solid fa-expand"></i></button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-3 flex-wrap pt-1 border-t border-white/5">
+              <div id="srvRow" class="flex gap-2 flex-wrap pt-3">
+                ${SERVERS.map(s => `<button class="srv ${s.key === watchCtx.server ? 'on' : ''}" data-action="set-server" data-server="${s.key}" title="${s.tag}">
+                  <i class="fa-solid ${s.icon} text-vio-soft"></i><span>${s.name}</span>
+                  <span class="hidden xl:inline text-[9px] font-bold text-slate-500 tracking-wider">${s.tag.toUpperCase()}</span></button>`).join('')}
+              </div>
+              <div class="seg mt-3" id="langSeg" role="group" aria-label="Audio language">
+                <button data-action="set-lang" data-lang="sub" class="${watchCtx.lang === 'sub' ? 'on' : ''}"><i class="fa-solid fa-closed-captioning"></i>SUB</button>
+                <button data-action="set-lang" data-lang="dub" class="${watchCtx.lang === 'dub' ? 'on' : ''}"><i class="fa-solid fa-microphone"></i>DUB</button>
+              </div>
+            </div>
+          </div>
+          <div class="glass rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-3 flex-wrap">
+              <h3 class="font-display font-bold text-white text-lg"><i class="fa-solid fa-list-ol text-vio-soft mr-2"></i>Episodes <span class="text-xs text-slate-500 font-body font-bold ml-1">${total} total${m.status === 'RELEASING' ? ' · airing' : ''}</span></h3>
+              <div class="flex gap-2 items-center">
+                <select id="epRange" data-change="ep-range" class="field !w-auto !py-2 !text-xs ${total > 100 ? '' : 'hidden'}" aria-label="Episode range"></select>
+                <div class="relative">
+                  <input id="epJump" data-change="ep-jump" type="number" min="1" max="${total}" placeholder="Go to…" class="field !w-24 !py-2 !text-xs !pr-2" aria-label="Jump to episode number">
+                </div>
+              </div>
+            </div>
+            <div id="epGrid" class="grid grid-cols-[repeat(auto-fill,minmax(52px,1fr))] gap-2 mt-4 max-h-[320px] overflow-y-auto scroll-thin pr-1.5"></div>
+          </div>
+        </div>
+        <aside class="space-y-5 lg:sticky lg:top-24">
+          <div class="glass rounded-2xl p-5">
+            <div class="flex gap-4">
+              <img src="${esc(cover)}" alt="${esc(titleOf(m))}" class="w-24 rounded-xl border border-white/10 flex-none shadow-lg">
+              <div class="min-w-0">
+                <h1 class="font-display font-bold text-lg text-white leading-snug line-clamp-3">${esc(titleOf(m))}</h1>
+                ${m.title.native ? `<p class="text-[11px] text-slate-500 mt-1 line-clamp-1">${esc(m.title.native)}</p>` : ''}
+                <div class="flex items-center gap-3 flex-wrap mt-2.5">
+                  ${m.averageScore ? `<span class="text-gold font-bold text-sm"><i class="fa-solid fa-star mr-1"></i>${fmtScore(m.averageScore)}</span>` : ''}
+                  <span class="text-xs font-bold ${st.cls} flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full" style="background:${st.dot};box-shadow:0 0 8px ${st.dot}"></span>${st.label}</span>
+                </div>
+              </div>
+            </div>
+            ${airing ? `<div class="mt-4 flex items-center gap-2 text-[11px] font-bold text-gold bg-gold/10 border border-gold/30 rounded-lg px-3 py-2"><i class="fa-solid fa-clock"></i>EP ${airing.episode} airs in ${countdown(airing.airingAt)}</div>` : ''}
+            <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 text-xs mt-4">
+              <p><span class="meta-k">Format</span><br><span class="font-semibold text-slate-200">${esc((m.format || '—').replace('_',' '))}</span></p>
+              <p><span class="meta-k">Episodes</span><br><span class="font-semibold text-slate-200">${total}${m.episodes ? '' : ' (est.)'}</span></p>
+              <p><span class="meta-k">Duration</span><br><span class="font-semibold text-slate-200">${m.duration ? m.duration + ' min' : '—'}</span></p>
+              <p><span class="meta-k">Season</span><br><span class="font-semibold text-slate-200">${m.season ? cap(m.season) + ' ' + (m.seasonYear || '') : (m.seasonYear || '—')}</span></p>
+              <p><span class="meta-k">Popularity</span><br><span class="font-semibold text-slate-200"><i class="fa-solid fa-users text-cy mr-1"></i>${fmtNum(m.popularity)}</span></p>
+              <p><span class="meta-k">Favorites</span><br><span class="font-semibold text-slate-200"><i class="fa-solid fa-heart text-crim mr-1"></i>${fmtNum(m.favourites)}</span></p>
+              <p class="col-span-2"><span class="meta-k">Studios</span><br><span class="font-semibold text-vio-soft">${esc(studios)}</span></p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 mt-4">
+              ${(m.genres || []).map(g => `<button class="chip !text-[10px] !px-2.5 !py-1" data-action="genre-nav" data-genre="${esc(g)}">${esc(g)}</button>`).join('')}
+            </div>
+            <div class="mt-4 pt-4 border-t border-white/5">
+              <p id="synopsisText" class="text-[13px] text-slate-400 leading-relaxed line-clamp-4 whitespace-pre-line">${esc(desc)}</p>
+              <button class="text-[11px] font-bold text-vio-soft hover:text-crim transition mt-2" data-action="toggle-synopsis" id="synopsisToggle">Read more <i class="fa-solid fa-chevron-down ml-1 text-[9px]"></i></button>
+            </div>
+            <div class="mt-4 pt-4 border-t border-white/5">
+              <p class="text-[10px] tracking-[.28em] font-bold text-slate-500 mb-2.5">YOUR LIST</p>
+              <div id="watchListBtns" class="grid grid-cols-2 gap-2"></div>
+            </div>
+            ${m.trailer && m.trailer.site === 'youtube' ? `<button class="btn-ghost rounded-xl w-full py-2.5 text-xs font-bold mt-4" data-action="open-trailer" data-yt="${esc(m.trailer.id)}"><i class="fa-brands fa-youtube text-crim mr-2"></i>Watch Trailer</button>` : ''}
+          </div>
+        </aside>
+      </div>
+      ${recs.length ? `
+      <section class="mt-12 reveal">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="sec-bar"></span>
+          <div><p class="text-[10px] tracking-[.3em] font-bold text-cy">MORE LIKE THIS</p>
+          <h2 class="font-display font-bold text-xl sm:text-2xl text-white">You Might Also Like</h2></div>
+        </div>
+        <div class="row-scroll scroll-thin">${recs.map((r, i) => cardHTML(r, {i})).join('')}</div>
+      </section>` : ''}
+    </div>`;
+  renderWatchListControls();
+  const totalRanges = Math.ceil(total / 100);
+  watchCtx.rangeStart = Math.floor((watchCtx.ep - 1) / 100) * 100 + 1;
+  if(totalRanges > 1){
+    $('#epRange').innerHTML = Array.from({length:totalRanges}, (_, i) => {
+      const a = i * 100 + 1, b = Math.min(total, (i + 1) * 100);
+      return `<option value="${a}" ${a === watchCtx.rangeStart ? 'selected' : ''}>${a} – ${b}</option>`;
+    }).join('');
+  }
+  renderEpGrid();
+  observeReveals($('#view-watch'));
+}
+function renderEpGrid(){
+  const grid = $('#epGrid'); if(!grid || !watchCtx || !watchCtx.data) return;
+  const total = episodeCount(watchCtx.data);
+  const start = watchCtx.rangeStart, end = Math.min(total, start + 99);
+  const hist = store.history[watchCtx.id];
+  let html = '';
+  for(let e = start; e <= end; e++){
+    const on = e === watchCtx.ep;
+    const watched = hist && e < hist.ep;
+    html += `<button class="ep-btn ${on ? 'on' : ''} ${watched && !on ? 'watched' : ''}" data-action="set-ep" data-ep="${e}" aria-label="Episode ${e}" ${on ? 'aria-current="true"' : ''}>${e}</button>`;
+  }
+  grid.innerHTML = html;
+  const active = grid.querySelector('.ep-btn.on');
+  if(active) active.scrollIntoView({block:'nearest'});
+}
+function setPlayer(){
+  if(!watchCtx || !watchCtx.data) return;
+  const shell = $('#playerShell'), frame = $('#playerFrame');
+  if(!shell || !frame) return;
+  const srv = serverByKey(watchCtx.server);
+  const url = srv.url(watchCtx.id, watchCtx.ep, watchCtx.lang);
+  shell.classList.add('loading');
+  const lt = $('#playerLoadingText'); if(lt) lt.textContent = 'CONNECTING TO ' + srv.name + '…';
+  frame.src = url;
+  const ext = $('#extLink'); if(ext) ext.href = url;
+  const lbl = $('#epLabel'); if(lbl) lbl.textContent = `Episode ${watchCtx.ep} · ${watchCtx.lang.toUpperCase()}`;
+  const total = episodeCount(watchCtx.data);
+  const prev = $('#watchPrev'), next = $('#watchNext');
+  if(prev){ prev.disabled = watchCtx.ep <= 1; prev.classList.toggle('opacity-40', watchCtx.ep <= 1); prev.classList.toggle('pointer-events-none', watchCtx.ep <= 1); }
+  if(next){ next.disabled = watchCtx.ep >= total; next.classList.toggle('opacity-40', watchCtx.ep >= total); next.classList.toggle('pointer-events-none', watchCtx.ep >= total); }
+  $$('#srvRow .srv').forEach(b => b.classList.toggle('on', b.dataset.server === watchCtx.server));
+  $$('#langSeg button').forEach(b => b.classList.toggle('on', b.dataset.lang === watchCtx.lang));
+  const newRange = Math.floor((watchCtx.ep - 1) / 100) * 100 + 1;
+  if(newRange !== watchCtx.rangeStart){
+    watchCtx.rangeStart = newRange;
+    const sel = $('#epRange'); if(sel) sel.value = String(newRange);
+  }
+  renderEpGrid();
+  saveWatchHistory();
+  window.history.replaceState(null, '', watchHash());
+}
+function setEpisode(ep){
+  if(!watchCtx || !watchCtx.data) return;
+  const total = episodeCount(watchCtx.data);
+  watchCtx.ep = clampN(Math.round(ep) || 1, 1, total);
+  setPlayer();
+}
+
+/* ============================================================
+   HEADER SEARCH (live autocomplete)
+   ============================================================ */
+let acSeq = 0, acItems = [], acActive = -1;
+function openSearchUI(){ $('#siteHeader').classList.add('search-open'); setTimeout(() => $('#searchInput').focus(), 120); }
+function closeSearchUI(){
+  $('#siteHeader').classList.remove('search-open');
+  $('#searchDrop').classList.remove('open');
+  $('#searchInput').value = ''; acItems = []; acActive = -1;
+}
+function hideDrop(){ $('#searchDrop').classList.remove('open'); acActive = -1; }
+const runAutocomplete = debounce(async () => {
+  const q = $('#searchInput').value.trim();
+  if(q.length < 2){ hideDrop(); return; }
+  const seq = ++acSeq;
+  const drop = $('#searchDrop');
+  drop.innerHTML = `<div class="flex items-center gap-3 p-4 text-xs text-slate-400 font-semibold"><div class="spinner !w-5 !h-5 !border-2"></div>Searching “${esc(q)}”…</div>`;
+  drop.classList.add('open');
+  try{
+    const d = await gql(AC_Q, {q}, 60 * 1000);
+    if(seq !== acSeq) return;
+    acItems = d.Page.media.filter(Boolean); acActive = -1;
+    registerMedia(acItems);
+    if(!acItems.length){
+      drop.innerHTML = `<div class="p-4 text-xs text-slate-400 font-semibold"><i class="fa-solid fa-ghost mr-2 text-vio-soft"></i>No matches for “${esc(q)}”.</div>`;
+      return;
+    }
+    drop.innerHTML = acItems.map((m, i) => `
+      <div class="ac-item" data-action="ac-item" data-id="${m.id}" data-idx="${i}" role="option">
+        <img src="${esc((m.coverImage && m.coverImage.large) || FALLBACK_IMG)}" class="w-10 h-14 rounded-lg object-cover flex-none border border-white/10" alt="">
+        <div class="min-w-0 grow">
+          <p class="text-[13px] font-semibold text-white line-clamp-1">${esc(titleOf(m))}</p>
+          <p class="text-[11px] text-slate-500 font-medium mt-0.5">${m.seasonYear || '—'} · ${esc((m.format || '?').replace('_',' '))} · ${m.episodes || '?'} eps</p>
+        </div>
+        ${m.averageScore ? `<span class="text-gold text-xs font-bold flex-none"><i class="fa-solid fa-star mr-1"></i>${fmtScore(m.averageScore)}</span>` : ''}
+      </div>`).join('') +
+      `<button class="w-full text-center text-xs font-bold text-vio-soft hover:text-crim transition py-2.5 border-t border-white/10 mt-1" data-action="search-all">
+        See all results for “${esc(q)}” <i class="fa-solid fa-arrow-right ml-1 text-[10px]"></i></button>`;
+  }catch(err){
+    if(seq !== acSeq) return;
+    drop.innerHTML = `<div class="p-4 text-xs text-crim font-semibold"><i class="fa-solid fa-triangle-exclamation mr-2"></i>${esc(err.message)}</div>`;
+  }
+}, 320);
+function acMove(dir){
+  if(!acItems.length) return;
+  acActive = (acActive + dir + acItems.length) % acItems.length;
+  $$('#searchDrop .ac-item').forEach((el, i) => el.classList.toggle('active', i === acActive));
+  const el = $$('#searchDrop .ac-item')[acActive];
+  if(el) el.scrollIntoView({block:'nearest'});
+}
+
+/* ============================================================
+   PROFILE MODAL
+   ============================================================ */
+let profileTab = 'profile', listFilter = 'all', listSort = 'recent';
+function openProfile(tab){
+  profileTab = tab || 'profile';
+  renderProfile(); openModal('modal-profile');
+}
+function renderProfile(){
+  $('#pmAvatar').src = avatarSrc();
+  $('#pmName').textContent = store.profile.name || 'Guest';
+  $$('#modal-profile .ptab').forEach(b => b.classList.toggle('on', b.dataset.tab === profileTab));
+  ['profile','list','history','backup'].forEach(t => $('#pt-' + t).classList.toggle('hidden', t !== profileTab));
+  renderProfileTab(); renderListTab(); renderHistoryTab(); renderBackupTab();
+}
+function renderProfileTab(){
+  const counts = k => Object.values(store.list).filter(x => x.status === k).length;
+  const p = store.profile;
+  const curIdx = p.avatar.startsWith('preset:') ? +p.avatar.split(':')[1] : -1;
+  $('#pt-profile').innerHTML = `
+    <div class="grid sm:grid-cols-[auto_1fr] gap-6 items-start">
+      <div class="text-center">
+        <img src="${esc(avatarSrc())}" class="w-28 h-28 rounded-3xl object-cover ring-2 ring-vio/60 shadow-[0_0_30px_-6px_rgba(168,85,247,.6)] mx-auto" alt="Avatar preview" id="avatarPreview">
+        <p class="text-[10px] tracking-[.25em] font-bold text-slate-500 mt-3">CURRENT AVATAR</p>
+      </div>
+      <div class="space-y-5">
+        <div>
+          <label class="text-[10px] tracking-[.25em] font-bold text-slate-500 block mb-2" for="pmUsername">USERNAME</label>
+          <div class="flex gap-2">
+            <input id="pmUsername" class="field" maxlength="24" value="${esc(p.name)}" placeholder="Your display name">
+            <button class="btn-primary rounded-xl px-5 text-sm font-bold flex-none" data-action="save-username"><i class="fa-solid fa-pen mr-2"></i>Save</button>
+          </div>
+        </div>
+        <div>
+          <p class="text-[10px] tracking-[.25em] font-bold text-slate-500 mb-2">PRESET ANIME AVATARS</p>
+          <div class="grid grid-cols-4 sm:grid-cols-8 gap-2.5">
+            ${AVATARS.map((a, i) => `<button class="avatar-pick ${curIdx === i ? 'on' : ''}" data-action="pick-avatar" data-idx="${i}" aria-label="Avatar ${i+1}"><img src="${a}" class="w-full aspect-square" alt=""></button>`).join('')}
+          </div>
+        </div>
+        <div>
+          <label class="text-[10px] tracking-[.25em] font-bold text-slate-500 block mb-2" for="pmCustomUrl">CUSTOM IMAGE URL</label>
+          <div class="flex gap-2">
+            <input id="pmCustomUrl" class="field" placeholder="https://…/avatar.png" value="${esc(p.custom || '')}">
+            <button class="btn-ghost rounded-xl px-5 text-sm font-bold flex-none" data-action="apply-custom-avatar"><i class="fa-solid fa-image mr-2"></i>Apply</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-2.5 mt-7 pt-5 border-t border-white/10">
+      ${LIST_STATUSES.map(s => `<span class="stat-pill"><i class="fa-solid ${s.icon}" style="color:${s.color}"></i>${s.label}<span class="text-white">${counts(s.key)}</span></span>`).join('')}
+      <span class="stat-pill"><i class="fa-solid fa-clock-rotate-left text-gold"></i>History<span class="text-white">${Object.keys(store.history).length}</span></span>
+    </div>`;
+}
+function renderListTab(){
+  const entries = Object.values(store.list);
+  const counts = k => entries.filter(x => x.status === k).length;
+  let items = entries.filter(x => listFilter === 'all' || x.status === listFilter);
+  items.sort((a, b) => listSort === 'title' ? a.snap.title.localeCompare(b.snap.title)
+    : listSort === 'score' ? (b.snap.score || 0) - (a.snap.score || 0)
+    : b.updatedAt - a.updatedAt);
+  $('#pt-list').innerHTML = `
+    <div class="flex items-center gap-2 flex-wrap mb-4">
+      <button class="chip ${listFilter === 'all' ? 'on' : ''}" data-action="list-filter" data-filter="all">All · ${entries.length}</button>
+      ${LIST_STATUSES.map(s => `<button class="chip ${listFilter === s.key ? 'on' : ''}" data-action="list-filter" data-filter="${s.key}">${s.label} · ${counts(s.key)}</button>`).join('')}
+      <select class="field !w-auto !py-1.5 !text-xs ml-auto" data-change="list-sort" aria-label="Sort list">
+        <option value="recent" ${listSort === 'recent' ? 'selected' : ''}>Recently updated</option>
+        <option value="title" ${listSort === 'title' ? 'selected' : ''}>Title A–Z</option>
+        <option value="score" ${listSort === 'score' ? 'selected' : ''}>Top score</option>
+      </select>
+    </div>
+    ${items.length ? `<div class="space-y-2.5">${items.map(x => `
+      <div class="flex items-center gap-3.5 p-3 rounded-xl bg-panel2/70 border border-white/5 hover:border-vio/40 transition">
+        <img src="${esc(x.snap.cover || FALLBACK_IMG)}" class="w-11 h-16 rounded-lg object-cover flex-none border border-white/10" alt="">
+        <div class="min-w-0 grow">
+          <p class="text-sm font-semibold text-white line-clamp-1">${esc(x.snap.title)}</p>
+          <p class="text-[11px] text-slate-500 font-medium mt-0.5">${x.snap.year || '—'} · ${esc((x.snap.format || '?').replace('_',' '))}${x.snap.score ? ' · <span class="text-gold">★ ' + fmtScore(x.snap.score) + '</span>' : ''}</p>
+        </div>
+        <select class="field !w-auto !py-1.5 !text-xs flex-none hidden sm:block" data-change="list-status" data-id="${x.id}" aria-label="Status">
+          ${LIST_STATUSES.map(s => `<option value="${s.key}" ${x.status === s.key ? 'selected' : ''}>${s.label}</option>`).join('')}
+        </select>
+        <button class="icon-btn !w-9 !h-9" data-action="open-anime" data-id="${x.id}" aria-label="Watch" title="Watch"><i class="fa-solid fa-play text-xs"></i></button>
+        <button class="icon-btn !w-9 !h-9 hover:!border-crim hover:!text-crim hover:!bg-crim/10" data-action="list-remove" data-id="${x.id}" aria-label="Remove" title="Remove"><i class="fa-solid fa-trash text-xs"></i></button>
+      </div>`).join('')}</div>`
+    : `<div class="text-center py-12"><i class="fa-solid fa-bookmark text-4xl text-vio-soft/40 mb-3 block"></i>
+       <p class="text-sm font-semibold text-slate-400">Nothing here yet.</p>
+       <p class="text-xs text-slate-500 mt-1">Bookmark anime from any card, or set a status on its watch page.</p>
+       <button class="btn-primary rounded-xl px-6 py-2.5 text-sm font-bold mt-4" data-action="go" data-hash="#/browse?sort=POPULARITY_DESC&label=Most%20Popular"><i class="fa-solid fa-compass mr-2"></i>Discover anime</button></div>`}`;
+}
+function renderHistoryTab(){
+  const items = Object.values(store.history).sort((a, b) => b.updatedAt - a.updatedAt);
+  $('#pt-history').innerHTML = `
+    <div class="flex items-center justify-between mb-4">
+      <p class="text-xs text-slate-500 font-semibold">${items.length} title${items.length === 1 ? '' : 's'} · auto-saved as you watch</p>
+      ${items.length ? `<button class="text-xs font-bold text-crim/80 hover:text-crim transition" data-action="history-clear"><i class="fa-solid fa-trash mr-1.5"></i>Clear all</button>` : ''}
+    </div>
+    ${items.length ? `<div class="space-y-2.5">${items.map(h => `
+      <div class="flex items-center gap-3.5 p-3 rounded-xl bg-panel2/70 border border-white/5 hover:border-vio/40 transition">
+        <img src="${esc(h.cover || FALLBACK_IMG)}" class="w-16 h-11 rounded-lg object-cover flex-none border border-white/10" alt="">
+        <div class="min-w-0 grow">
+          <p class="text-sm font-semibold text-white line-clamp-1">${esc(h.title)}</p>
+          <p class="text-[11px] text-slate-500 font-bold mt-0.5">EP ${h.ep} / ${h.total} · ${esc(serverByKey(h.server).name)} · ${h.lang.toUpperCase()} · ${timeAgo(h.updatedAt)}</p>
+          <div class="h-1 rounded-full bg-white/10 mt-1.5 max-w-[220px]"><div class="h-full rounded-full bg-gradient-to-r from-vio to-crim" style="width:${clampN(Math.round(h.ep / Math.max(1, h.total) * 100), 2, 100)}%"></div></div>
+        </div>
+        <button class="btn-primary rounded-xl px-4 py-2 text-xs font-bold flex-none" data-action="resume" data-id="${h.id}"><i class="fa-solid fa-play mr-1.5"></i>Resume</button>
+        <button class="icon-btn !w-9 !h-9 hover:!border-crim hover:!text-crim hover:!bg-crim/10" data-action="remove-history" data-id="${h.id}" aria-label="Remove"><i class="fa-solid fa-xmark text-xs"></i></button>
+      </div>`).join('')}</div>`
+    : `<div class="text-center py-12"><i class="fa-solid fa-clock-rotate-left text-4xl text-vio-soft/40 mb-3 block"></i>
+       <p class="text-sm font-semibold text-slate-400">No watch history yet.</p>
+       <p class="text-xs text-slate-500 mt-1">Play anything and it will appear here, ready to resume.</p></div>`}`;
+}
+function renderBackupTab(){
+  const size = (JSON.stringify(store).length / 1024).toFixed(1);
+  $('#pt-backup').innerHTML = `
+    <div class="grid sm:grid-cols-2 gap-4">
+      <div class="rounded-2xl bg-panel2/70 border border-white/10 p-5">
+        <div class="w-11 h-11 rounded-xl grid place-items-center bg-mint/15 border border-mint/40 text-mint text-lg mb-3"><i class="fa-solid fa-download"></i></div>
+        <h3 class="font-display font-bold text-white">Export backup</h3>
+        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Download your profile, watchlist, history and preferences as a JSON file.</p>
+        <button class="btn-primary rounded-xl px-5 py-2.5 text-sm font-bold mt-4 w-full" data-action="export-data"><i class="fa-solid fa-file-arrow-down mr-2"></i>Export JSON</button>
+      </div>
+      <div class="rounded-2xl bg-panel2/70 border border-white/10 p-5">
+        <div class="w-11 h-11 rounded-xl grid place-items-center bg-cy/15 border border-cy/40 text-cy text-lg mb-3"><i class="fa-solid fa-upload"></i></div>
+        <h3 class="font-display font-bold text-white">Import backup</h3>
+        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Restore from an ANIMIRAI JSON backup. Your current data is replaced (undo available).</p>
+        <label class="btn-ghost rounded-xl px-5 py-2.5 text-sm font-bold mt-4 w-full text-center cursor-pointer block">
+          <i class="fa-solid fa-file-arrow-up mr-2"></i>Choose file
+          <input id="importFile" data-change="import" type="file" accept=".json,application/json" class="hidden">
+        </label>
+      </div>
+    </div>
+    <div class="rounded-2xl border border-crim/30 bg-crim/5 p-5 mt-4 flex items-center gap-4 flex-wrap">
+      <div class="w-11 h-11 rounded-xl grid place-items-center bg-crim/15 border border-crim/40 text-crim text-lg flex-none"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <div class="grow min-w-[180px]">
+        <h3 class="font-display font-bold text-white text-sm">Danger zone</h3>
+        <p class="text-xs text-slate-400 mt-0.5">Erase everything stored locally — profile, list, history and preferences.</p>
+      </div>
+      <button class="rounded-xl px-5 py-2.5 text-sm font-bold bg-gradient-to-r from-crim to-[#ff5c39] text-white hover:brightness-110 transition flex-none" data-action="reset-data"><i class="fa-solid fa-trash mr-2"></i>Reset all data</button>
+    </div>
+    <p class="text-[11px] text-slate-500 font-semibold mt-4"><i class="fa-solid fa-database mr-1.5 text-vio-soft"></i>${Object.keys(store.list).length} list entries · ${Object.keys(store.history).length} history entries · ${size} KB in localStorage</p>`;
+}
+function refreshHeaderProfile(){
+  $('#headerAvatar').src = avatarSrc();
+  $('#drawerAvatar').src = avatarSrc();
+  $('#drawerName').textContent = store.profile.name || 'Guest';
+  $('#profileBtn').title = (store.profile.name || 'Guest') + ' — open profile';
+}
+function exportData(){
+  const payload = {app:'ANIMIRAI', version:1, exportedAt:new Date().toISOString(), data:store};
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `animirai-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast('Backup exported — keep it safe!');
+}
+function importData(file){
+  const reader = new FileReader();
+  reader.onload = () => {
+    try{
+      const parsed = JSON.parse(reader.result);
+      const incoming = parsed && parsed.data ? parsed.data : parsed;
+      if(!incoming || typeof incoming !== 'object' || (!incoming.profile && !incoming.list && !incoming.history))
+        throw new Error('Not a valid ANIMIRAI backup file.');
+      const prev = JSON.stringify(store);
+      const d = defaultStore();
+      store = {...d, ...incoming, profile:{...d.profile, ...(incoming.profile || {})}, prefs:{...d.prefs, ...(incoming.prefs || {})},
+        list:incoming.list || {}, history:incoming.history || {}, requests:incoming.requests || []};
+      saveStore(); refreshHeaderProfile(); renderProfile(); renderContinueRow();
+      toast('Backup imported successfully', 'success', {label:'Undo', fn:() => {
+        store = JSON.parse(prev); saveStore(); refreshHeaderProfile(); renderProfile(); renderContinueRow();
+      }});
+    }catch(err){ toast('Import failed: ' + err.message, 'error'); }
+  };
+  reader.onerror = () => toast('Could not read that file.', 'error');
+  reader.readAsText(file);
+}
+
+/* ============================================================
+   INFO PAGES / TRAILER
+   ============================================================ */
+const INFO = {
+  terms:{title:'Terms of Service', icon:'fa-scale-balanced', body:`
+    <p>Welcome to <strong class="text-vio-soft">ANIMIRAI</strong>. By using this site you agree to the terms below.</p>
+    <p><strong class="text-white">1. No hosted content.</strong> ANIMIRAI is an index and interface. All metadata comes from the public AniList API, and all video streams are embedded from third-party services. We do not upload, store, or distribute any media files.</p>
+    <p><strong class="text-white">2. Third-party services.</strong> Embedded players are operated by independent providers and may show their own content or policies. Availability, quality and legality of streams in your jurisdiction are your responsibility.</p>
+    <p><strong class="text-white">3. Local data.</strong> Your profile, watchlist and history live only in your browser's localStorage. Clearing browser data removes them; use the Backup tab to export a copy.</p>
+    <p><strong class="text-white">4. Acceptable use.</strong> Do not attempt to disrupt the service, scrape aggressively, or use the site for unlawful purposes.</p>
+    <p><strong class="text-white">5. Changes.</strong> These terms may evolve; continued use constitutes acceptance of the latest version.</p>`},
+  dmca:{title:'DMCA / Copyright', icon:'fa-shield', body:`
+    <p><strong class="text-white">ANIMIRAI hosts no files.</strong> This site does not store any video content on its servers — it only links to media hosted on third-party services.</p>
+    <p>If you are a rights holder and believe a linked stream infringes your copyright, please contact the <strong class="text-vio-soft">actual file host</strong> (MEGACLOUD / ZOKOANIME / VIDNEST upstream providers) directly, as they control the content and its removal.</p>
+    <p>You may also notify us so we can delist the offending embed. Include:</p>
+    <ul class="list-disc pl-5 space-y-1.5 text-slate-400">
+      <li>Identification of the copyrighted work.</li>
+      <li>The exact URL(s) on ANIMIRAI where the material appears.</li>
+      <li>Your contact information and a good-faith statement.</li>
+      <li>A statement, under penalty of perjury, that you are authorized to act.</li>
+    </ul>
+    <p>Send notices to <span class="text-cy font-semibold">dmca@animirai.example</span>. We aim to respond within 48 hours.</p>`},
+  guides:{title:'Viewing Guides', icon:'fa-book-open', body:`
+    <p><strong class="text-white">Choosing a server.</strong> Every watch page offers three sources — <span class="text-vio-soft">MEGACLOUD</span> (recommended), <span class="text-vio-soft">ZOKOANIME</span> and <span class="text-vio-soft">VIDNEST</span>. If one fails to load or buffers, switch instantly; your episode and progress are preserved.</p>
+    <p><strong class="text-white">SUB vs DUB.</strong> Toggle between Japanese audio with subtitles (SUB) and English audio (DUB). Your choice is remembered per anime and as your global default.</p>
+    <p><strong class="text-white">Resume anywhere.</strong> Every play saves the episode, server and language. Use the <em>Continue Watching</em> row on the homepage or your profile's History tab.</p>
+    <p><strong class="text-white">Keyboard shortcuts.</strong> Press <kbd class="px-1.5 py-0.5 rounded bg-panel2 border border-white/15 text-xs">/</kbd> to search, <kbd class="px-1.5 py-0.5 rounded bg-panel2 border border-white/15 text-xs">Esc</kbd> to close panels, and arrow keys to navigate search suggestions.</p>
+    <p><strong class="text-white">Troubleshooting.</strong></p>
+    <ul class="list-disc pl-5 space-y-1.5 text-slate-400">
+      <li>Black player? Switch servers, or use the ↗ button to open the stream in a new tab.</li>
+      <li>Wrong episode count for airing shows? We estimate from the next airing episode.</li>
+      <li>Ad-blockers can interfere with third-party embeds — try allowing the player domain.</li>
+      <li>Long series (100+ episodes) use range tabs and a “Go to…” jump box.</li>
+    </ul>`},
+  mirrors:{title:'Official Mirrors', icon:'fa-clone', body:`
+    <p>If the main domain is unreachable in your region, these mirrors carry the identical experience and sync nothing (profiles are per-browser):</p>
+    <div class="space-y-2.5">
+      <div class="flex items-center gap-3 p-3.5 rounded-xl bg-panel2/70 border border-white/10"><span class="w-2 h-2 rounded-full bg-mint shadow-[0_0_8px_#34d399]"></span><span class="font-semibold text-white">animirai.example</span><span class="ml-auto text-[10px] font-bold text-mint tracking-wider">PRIMARY</span></div>
+      <div class="flex items-center gap-3 p-3.5 rounded-xl bg-panel2/70 border border-white/10"><span class="w-2 h-2 rounded-full bg-mint shadow-[0_0_8px_#34d399]"></span><span class="font-semibold text-white">animirai-mirror.example</span><span class="ml-auto text-[10px] font-bold text-cy tracking-wider">MIRROR</span></div>
+      <div class="flex items-center gap-3 p-3.5 rounded-xl bg-panel2/70 border border-white/10"><span class="w-2 h-2 rounded-full bg-gold shadow-[0_0_8px_#fbbf24]"></span><span class="font-semibold text-white">animirai-alt.example</span><span class="ml-auto text-[10px] font-bold text-gold tracking-wider">STANDBY</span></div>
+    </div>
+    <p class="text-slate-400 text-xs">Tip: export a backup before switching domains, then import it on the mirror to carry your watchlist across.</p>`},
+  contact:{title:'Contact Us', icon:'fa-headset', body:`
+    <p>We read everything. Pick the channel that fits:</p>
+    <div class="space-y-2.5">
+      <div class="flex items-center gap-3 p-3.5 rounded-xl bg-panel2/70 border border-white/10"><i class="fa-solid fa-envelope text-vio-soft w-5"></i><div><p class="font-semibold text-white text-sm">General & support</p><p class="text-xs text-slate-400">hello@animirai.example</p></div></div>
+      <div class="flex items-center gap-3 p-3.5 rounded-xl bg-panel2/70 border border-white/10"><i class="fa-solid fa-shield text-crim w-5"></i><div><p class="font-semibold text-white text-sm">Legal / DMCA</p><p class="text-xs text-slate-400">dmca@animirai.example</p></div></div>
+      <div class="flex items-center gap-3 p-3.5 rounded-xl bg-panel2/70 border border-white/10"><i class="fa-brands fa-discord text-[#5865F2] w-5"></i><div><p class="font-semibold text-white text-sm">Community</p><p class="text-xs text-slate-400">Join the Discord for live help & watch parties.</p></div></div>
+    </div>
+    <p class="text-xs text-slate-500">Typical response time: under 24 hours. For broken streams, include the anime, episode and server name.</p>`},
+  request:{title:'Request an Anime', icon:'fa-paper-plane', body:`
+    <p>Missing a title? Tell us what you want added. Requests are saved to your local profile and reviewed by the team.</p>
+    <form id="requestForm" class="space-y-3.5">
+      <div><label class="text-[10px] tracking-[.25em] font-bold text-slate-500 block mb-1.5" for="reqTitle">ANIME TITLE *</label>
+        <input id="reqTitle" class="field" required maxlength="120" placeholder="e.g. Sousou no Frieren Season 2"></div>
+      <div><label class="text-[10px] tracking-[.25em] font-bold text-slate-500 block mb-1.5" for="reqType">REQUEST TYPE</label>
+        <select id="reqType" class="field"><option>Add missing title</option><option>Fix broken stream</option><option>Add DUB audio</option><option>Wrong metadata / episodes</option><option>Other</option></select></div>
+      <div><label class="text-[10px] tracking-[.25em] font-bold text-slate-500 block mb-1.5" for="reqNote">DETAILS</label>
+        <textarea id="reqNote" class="field min-h-[90px] resize-y" maxlength="600" placeholder="Episode number, server, language, AniList link…"></textarea></div>
+      <button type="submit" class="btn-primary rounded-xl px-6 py-3 text-sm font-bold w-full"><i class="fa-solid fa-paper-plane mr-2"></i>Send Request</button>
+    </form>`}
+};
+function openInfo(key){
+  const page = INFO[key]; if(!page) return;
+  $('#infoTitle').innerHTML = `<i class="fa-solid ${page.icon} text-vio-soft mr-2.5"></i>${esc(page.title)}`;
+  $('#infoBody').innerHTML = page.body;
+  openModal('modal-info');
+}
+function openTrailer(ytId){
+  $('#trailerBox').innerHTML = `<iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0" title="Trailer" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture"></iframe>`;
+  openModal('modal-trailer');
+}
+
+/* ============================================================
+   RANDOM / GENRES
+   ============================================================ */
+let randomBusy = false;
+async function randomAnime(){
+  if(randomBusy) return;
+  randomBusy = true;
+  const ic = $('#randomIcon'); ic.className = 'fa-solid fa-spinner fa-spin';
+  try{
+    const p = 1 + Math.floor(Math.random() * 200);
+    const d = await gql(RANDOM_Q, {p}, 60 * 1000);
+    const pool = d.Page.media.filter(Boolean);
+    if(!pool.length) throw new Error('empty');
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    registerMedia([pick]);
+    toast(`🎲 Destiny chose “${titleOf(pick)}”`, 'info');
+    nav('#/watch/' + pick.id);
+  }catch(e){ toast('The dice rolled off the table — try again.', 'error'); }
+  finally{ randomBusy = false; ic.className = 'fa-solid fa-shuffle'; }
+}
+function buildDrawerGenres(){
+  $('#drawerGenreChips').innerHTML = genresList.map(g =>
+    `<button class="chip !text-[11px] !px-3 !py-1.5" data-action="genre-nav" data-genre="${esc(g)}">${esc(g)}</button>`).join('');
+}
+
+/* ============================================================
+   GLOBAL EVENT DELEGATION
+   ============================================================ */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-action]');
+  // click-away closes search
+  if(!e.target.closest('#searchWrap')){
+    if($('#siteHeader').classList.contains('search-open') && !e.target.closest('#searchToggle')) closeSearchUI();
+    else hideDrop();
+  }
+  if(!el) return;
+  const a = el.dataset.action;
+  switch(a){
+    case 'go': nav(el.dataset.hash || '#/'); break;
+    case 'toggle-drawer': $('#drawer').classList.contains('open') ? closeDrawer() : openDrawer(); break;
+    case 'close-drawer': closeDrawer(); break;
+    case 'toggle-genres': {
+      const p = $('#drawerGenrePanel'); p.classList.toggle('open');
+      $('#genreChevron').style.transform = p.classList.contains('open') ? 'rotate(180deg)' : '';
+      break;
+    }
+    case 'random-anime': randomAnime(); break;
+    case 'toggle-search':
+      $('#siteHeader').classList.contains('search-open') ? closeSearchUI() : openSearchUI();
+      break;
+    case 'open-profile': openProfile(el.dataset.tab); break;
+    case 'open-anime': {
+      const id = +el.dataset.id;
+      const h = store.history[id];
+      nav(`#/watch/${id}` + (h ? `?ep=${h.ep}&server=${h.server}&lang=${h.lang}` : ''));
+      break;
+    }
+    case 'bookmark': toggleBookmark(+el.dataset.id); break;
+    case 'resume': {
+      const h = store.history[+el.dataset.id];
+      if(h) nav(`#/watch/${h.id}?ep=${h.ep}&server=${h.server}&lang=${h.lang}`);
+      break;
+    }
+    case 'remove-history': removeHistory(+el.dataset.id); break;
+    case 'row-prev': case 'row-next': {
+      const row = $('#' + el.dataset.target);
+      if(row) row.scrollBy({left:(a === 'row-next' ? 1 : -1) * row.clientWidth * .8, behavior:'smooth'});
+      break;
+    }
+    case 'hero-prev': activateHero(heroIdx - 1); startHeroTimer(); break;
+    case 'hero-next': activateHero(heroIdx + 1); startHeroTimer(); break;
+    case 'hero-dot': activateHero(+el.dataset.idx); startHeroTimer(); break;
+    case 'set-ep': setEpisode(+el.dataset.ep); break;
+    case 'ep-prev': setEpisode(watchCtx.ep - 1); break;
+    case 'ep-next': setEpisode(watchCtx.ep + 1); break;
+    case 'set-server':
+      if(watchCtx && watchCtx.server !== el.dataset.server){
+        watchCtx.server = el.dataset.server; setPlayer();
+        toast('Switched to ' + serverByKey(watchCtx.server).name, 'info');
+      }
+      break;
+    case 'set-lang':
+      if(watchCtx && watchCtx.lang !== el.dataset.lang){
+        watchCtx.lang = el.dataset.lang; setPlayer();
+        toast(watchCtx.lang === 'dub' ? 'English DUB selected' : 'Japanese SUB selected', 'info');
+      }
+      break;
+    case 'reload-player': {
+      const f = $('#playerFrame');
+      if(f && watchCtx){ const url = f.src; $('#playerShell').classList.add('loading'); f.src = 'about:blank'; setTimeout(() => { f.src = url; }, 60); }
+      break;
+    }
+    case 'fullscreen-player': {
+      const shell = $('#playerShell');
+      if(shell){
+        if(document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        else (shell.requestFullscreen || shell.webkitRequestFullscreen || function(){}).call(shell);
+      }
+      break;
+    }
+    case 'watch-status': setListStatus(watchCtx.id, el.dataset.status, watchCtx.data); break;
+    case 'watch-remove-list': removeList(watchCtx.id); break;
+    case 'toggle-synopsis': {
+      const p = $('#synopsisText'), btn = $('#synopsisToggle');
+      const clamped = p.classList.toggle('line-clamp-4');
+      btn.innerHTML = clamped ? 'Read more <i class="fa-solid fa-chevron-down ml-1 text-[9px]"></i>' : 'Show less <i class="fa-solid fa-chevron-up ml-1 text-[9px]"></i>';
+      break;
+    }
+    case 'open-trailer': openTrailer(el.dataset.yt); break;
+    case 'genre-nav': nav('#/browse?genre=' + encodeURIComponent(el.dataset.genre) + '&sort=POPULARITY_DESC'); break;
+    case 'genre-toggle': {
+      if(!browseState) break;
+      const g = el.dataset.genre;
+      const gs = browseState.genres.includes(g) ? browseState.genres.filter(x => x !== g) : [...browseState.genres, g];
+      updateBrowseFilters({genres:gs});
+      break;
+    }
+    case 'browse-clear': updateBrowseFilters({q:'', genres:[], sort:'POPULARITY_DESC', season:'', year:''}); break;
+    case 'browse-retry': fetchBrowse(false); break;
+    case 'browse-more': if(browseState){ browseState.page++; fetchBrowse(true); } break;
+    case 'home-retry': homeData = null; renderHome(); break;
+    case 'watch-retry': renderWatch(+el.dataset.id, new URLSearchParams()); break;
+    case 'profile-tab': profileTab = el.dataset.tab; renderProfile(); break;
+    case 'pick-avatar':
+      store.profile.avatar = 'preset:' + el.dataset.idx; saveStore();
+      refreshHeaderProfile(); renderProfile(); toast('Avatar updated');
+      break;
+    case 'save-username': {
+      const v = $('#pmUsername').value.trim();
+      if(!v){ toast('Username cannot be empty.', 'error'); break; }
+      store.profile.name = v.slice(0, 24); saveStore();
+      refreshHeaderProfile(); renderProfile(); toast('Username saved — welcome, ' + store.profile.name + '!');
+      break;
+    }
+    case 'apply-custom-avatar': {
+      const url = $('#pmCustomUrl').value.trim();
+      if(!/^https?:\/\/.+/i.test(url)){ toast('Enter a valid http(s) image URL.', 'error'); break; }
+      const img = new Image();
+      img.onload = () => {
+        store.profile.avatar = 'custom'; store.profile.custom = url; saveStore();
+        refreshHeaderProfile(); renderProfile(); toast('Custom avatar applied');
+      };
+      img.onerror = () => toast('That image could not be loaded.', 'error');
+      img.src = url;
+      break;
+    }
+    case 'list-filter': listFilter = el.dataset.filter; renderListTab(); break;
+    case 'list-remove': removeList(+el.dataset.id); break;
+    case 'history-clear':
+      openConfirm('Clear watch history?', 'All Continue Watching progress will be erased. You can undo right after.', 'Clear history', () => {
+        const prev = store.history; store.history = {}; saveStore();
+        renderProfile(); renderContinueRow();
+        toast('History cleared', 'info', {label:'Undo', fn:() => { store.history = prev; saveStore(); renderProfile(); renderContinueRow(); }});
+      });
+      break;
+    case 'export-data': exportData(); break;
+    case 'reset-data':
+      openConfirm('Reset everything?', 'Profile, watchlist, history and preferences will be wiped from this browser. Export a backup first if unsure.', 'Reset all', () => {
+        const prev = JSON.stringify(store); store = defaultStore(); saveStore();
+        refreshHeaderProfile(); renderProfile(); renderContinueRow();
+        toast('All local data reset', 'info', {label:'Undo', fn:() => { store = JSON.parse(prev); saveStore(); refreshHeaderProfile(); renderProfile(); renderContinueRow(); }});
+      });
+      break;
+    case 'open-info': openInfo(el.dataset.info); break;
+    case 'close-modal': { const m = el.closest('.modal-root'); if(m) closeModal(m.id); break; }
+    case 'confirm-yes': { const cb = confirmCb; confirmCb = null; closeModal('modal-confirm'); if(cb) cb(); break; }
+    case 'back-top': window.scrollTo({top:0, behavior:'smooth'}); break;
+    case 'search-all': {
+      const q = $('#searchInput').value.trim();
+      if(q){ closeSearchUI(); nav('#/browse?q=' + encodeURIComponent(q) + '&sort=POPULARITY_DESC'); }
+      break;
+    }
+    case 'ac-item': { const id = +el.dataset.id; closeSearchUI(); nav('#/watch/' + id); break; }
+  }
+});
+
+document.addEventListener('change', e => {
+  const el = e.target.closest('[data-change]'); if(!el) return;
+  switch(el.dataset.change){
+    case 'ep-range': if(watchCtx){ watchCtx.rangeStart = +el.value; renderEpGrid(); } break;
+    case 'ep-jump': if(el.value) setEpisode(+el.value); el.value = ''; break;
+    case 'f-sort': updateBrowseFilters({sort:el.value}); break;
+    case 'f-season': updateBrowseFilters({season:el.value}); break;
+    case 'f-year': updateBrowseFilters({year:el.value}); break;
+    case 'list-status': setListStatus(+el.dataset.id, el.value); break;
+    case 'list-sort': listSort = el.value; renderListTab(); break;
+    case 'import': if(el.files && el.files[0]) importData(el.files[0]); el.value = ''; break;
+  }
+});
+
+const runBrowseSearch = debounce(() => { if(browseState && currentView === 'browse') updateBrowseFilters({q:$('#fSearch').value.trim()}); }, 450);
+document.addEventListener('input', e => {
+  if(e.target.id === 'searchInput') runAutocomplete();
+  if(e.target.id === 'fSearch') runBrowseSearch();
+});
+
+document.addEventListener('submit', e => {
+  if(e.target.id === 'requestForm'){
+    e.preventDefault();
+    const title = $('#reqTitle').value.trim();
+    if(!title){ toast('Please enter an anime title.', 'error'); return; }
+    store.requests.push({title, type:$('#reqType').value, note:$('#reqNote').value.trim(), at:Date.now()});
+    saveStore(); closeModal('modal-info');
+    toast('Request logged — thank you! We review requests daily.');
+  }
+});
+
+document.addEventListener('keydown', e => {
+  const typing = ['INPUT','TEXTAREA','SELECT'].includes(document.activeElement && document.activeElement.tagName);
+  if(e.key === '/' && !typing){ e.preventDefault(); openSearchUI(); return; }
+  if(e.target.id === 'searchInput'){
+    if(e.key === 'ArrowDown'){ e.preventDefault(); acMove(1); }
+    else if(e.key === 'ArrowUp'){ e.preventDefault(); acMove(-1); }
+    else if(e.key === 'Enter'){
+      e.preventDefault();
+      if(acActive >= 0 && acItems[acActive]){ const id = acItems[acActive].id; closeSearchUI(); nav('#/watch/' + id); }
+      else{ const q = e.target.value.trim(); if(q){ closeSearchUI(); nav('#/browse?q=' + encodeURIComponent(q) + '&sort=POPULARITY_DESC'); } }
+    }
+    else if(e.key === 'Escape'){ hideDrop(); e.target.blur(); }
+    return;
+  }
+  if(e.key === 'Escape'){
+    if($('#modal-confirm').classList.contains('open')) closeModal('modal-confirm');
+    else if($('#modal-trailer').classList.contains('open')) closeModal('modal-trailer');
+    else if($('#modal-info').classList.contains('open')) closeModal('modal-info');
+    else if($('#modal-profile').classList.contains('open')) closeModal('modal-profile');
+    else if($('#drawer').classList.contains('open')) closeDrawer();
+    else if($('#siteHeader').classList.contains('search-open')) closeSearchUI();
+    return;
+  }
+  if((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[role="button"][data-action]')){
+    e.preventDefault(); e.target.click();
+  }
+});
+
+/* image fallbacks */
+document.addEventListener('error', e => {
+  const t = e.target;
+  if(t && t.tagName === 'IMG' && !t.dataset.fbk){
+    t.dataset.fbk = '1';
+    t.src = (t.id === 'headerAvatar' || t.id === 'drawerAvatar' || t.id === 'pmAvatar' || t.id === 'avatarPreview') ? AVATARS[0] : FALLBACK_IMG;
+  }
+}, true);
+
+/* header state + back-to-top */
+let scrollTick = false;
+window.addEventListener('scroll', () => {
+  if(scrollTick) return;
+  scrollTick = true;
+  requestAnimationFrame(() => {
+    const y = window.scrollY;
+    $('#siteHeader').classList.toggle('scrolled', y > 12);
+    $('#backTop').classList.toggle('show', y > 650);
+    scrollTick = false;
+  });
+}, {passive:true});
+
+document.addEventListener('visibilitychange', () => {
+  if(currentView !== 'home') return;
+  if(document.hidden) stopHero();
+  else{ activateHero(heroIdx); startHeroTimer(); }
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+(function init(){
+  $$('.logo-slot').forEach(el => el.innerHTML = LOGO_SVG);
+  $('#favicon').href = 'data:image/svg+xml;utf8,' + encodeURIComponent(LOGO_SVG.replace('class="logo-svg w-full h-full"', ''));
+  refreshHeaderProfile();
+  buildDrawerGenres();
+  const yearSel = $('#fYear');
+  yearSel.innerHTML = '<option value="">Any Year</option>' +
+    Array.from({length:CUR_YEAR + 2 - 1960}, (_, i) => CUR_YEAR + 1 - i).map(y => `<option value="${y}">${y}</option>`).join('');
+  route();
+  gql('query{GenreCollection}', {}, 24 * 3600 * 1000).then(d => {
+    const list = (d.GenreCollection || []).filter(g => g !== 'Hentai');
+    if(list.length){
+      genresList = list; buildDrawerGenres();
+      const cloud = $('#homeGenreCloud');
+      if(cloud) cloud.innerHTML = genresList.map(g => `<button class="chip !px-4 !py-2 !text-[13px]" data-action="genre-nav" data-genre="${esc(g)}"><i class="fa-solid fa-tag mr-1.5 text-vio-soft text-[10px]"></i>${esc(g)}</button>`).join('');
+      if(currentView === 'browse') renderGenreChips();
+    }
+  }).catch(() => {});
+})();
+</script>
+</body>
+</html>
